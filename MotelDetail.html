@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+
+<html lang="vi">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Sơ Đồ Tầng Nhà Trọ - Rentify</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap"
+        rel="stylesheet" />
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #d1d5db;
+            border-radius: 4px;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #9ca3af;
+        }
+    </style>
+</head>
+
+<body class="flex flex-col">
+    <header class="sticky top-0 z-50 w-full border-b border-[#f3ece7] bg-white/90 backdrop-blur-md px-4 py-3 md:px-10">
+        <div class="mx-auto flex max-w-7xl items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-[#d46211] text-white">
+                    <span class="material-symbols-outlined">apartment</span>
+                </div>
+                <h2 class="text-xl font-bold tracking-tight text-[#1b130d] text-[24px] md:text-[28px]">Rentify</h2>
+            </div>
+            <nav class="hidden items-center gap-8 md:flex">
+                <a class="text-[18px] font-medium text-[#1b130d] transition hover:text-[#d46211]"
+                    href="index.html">Trang Chủ</a>
+                <a class="text-[18px] font-medium text-[#1b130d] transition hover:text-[#d46211]"
+                    href="MyMotel.html">Trọ Của Tôi</a>
+                <a class="text-[18px] font-medium text-[#1b130d] transition hover:text-[#d46211]"
+                    href="RevenueMonth.html">Báo Cáo</a>
+                <a class="text-[18px] font-medium text-[#1b130d] transition hover:text-[#d46211]" href="Zalo1.html">Dịch
+                    Vụ</a>
+                <a class="text-[18px] font-medium text-[#1b130d] transition hover:text-[#d46211]" href="#">Hỗ Trợ</a>
+            </nav>
+            <div class="flex items-center gap-3">
+                <button class="p-2 text-[#6b594e] hover:text-[#1b130d] transition-colors relative">
+                    <span class="material-symbols-outlined text-[24px]">notifications</span>
+                    <span class="absolute top-2 right-2 w-2 h-2 bg-red-500 rounded-full border-2 border-white"></span>
+                </button>
+                <div class="flex items-center gap-3 pl-2 border-l border-gray-200">
+                    <div class="hidden md:block text-right">
+                        <p class="text-sm font-bold text-[#1b130d]">Nguyễn Văn A</p>
+                        <p class="text-[12px] text-[#6b594e]">Chủ nhà</p>
+                    </div>
+                    <div
+                        class="h-10 w-10 rounded-full bg-[#d46211]/10 flex items-center justify-center text-[#d46211] border border-[#d46211]/20">
+                        <span class="material-symbols-outlined">person</span>
+                    </div>
+                    <button class="md:hidden p-2 text-[#1b130d]">
+                        <span class="material-symbols-outlined">menu</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+    <main class="flex flex-col bg-[#f8fafc] w-full">
+        <div class="max-w-7xl mx-auto px-8 pt-6 w-full flex flex-col md:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-2 text-sm text-gray-500">
+                <span class="hover:text-gray-900 cursor-pointer">Danh sách nhà trọ</span>
+                <span class="material-symbols-outlined text-base">chevron_right</span>
+                <span class="font-medium text-gray-900">Chi tiết nhà trọ</span>
+            </div>
+            <div class="flex items-center gap-3 w-full md:w-auto">
+                <button
+                    class="flex items-center gap-2 px-4 py-2 text-sm font-medium text-gray-600 bg-white border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors shadow-sm">
+                    <span class="material-symbols-outlined text-lg">arrow_back</span>
+                    Quay lại
+                </button>
+                <button
+                    class="flex items-center gap-2 px-4 py-2 text-sm font-medium text-white bg-orange-600 rounded-lg hover:bg-orange-700 transition-colors shadow-sm">
+                    <span class="material-symbols-outlined text-lg">settings</span>
+                    Cài đặt nhà trọ
+                </button>
+            </div>
+        </div>
+        <div
+            class="bg-white px-8 py-6 border-b border-gray-200 shadow-sm shrink-0 max-w-7xl mx-auto w-full mt-4 rounded-xl border border-gray-200">
+            <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-6">
+                <div>
+                    <h1 class="text-2xl font-bold text-gray-900 mb-1" style="">Nhà trọ Bình Minh</h1>
+                    <div class="flex items-center gap-2 text-gray-500 text-sm mb-4" style="">
+                        <span class="material-symbols-outlined text-[18px]" style="">location_on</span>
+                        123 Nguyễn Văn Linh, Quận 7, TP. Hồ Chí Minh
+                    </div>
+                    <div class="flex gap-2">
+                        <span
+                            class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800 border border-green-200"
+                            style="">
+                            Đang hoạt động
+                        </span>
+                        <span
+                            class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-gray-100 text-gray-800 border border-gray-200"
+                            style="">
+                            3 Tầng
+                        </span>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 w-full md:w-auto">
+                    <div class="bg-gray-50 p-3 rounded-lg border border-gray-200 min-w-[120px]">
+                        <p class="text-xs text-gray-500 font-medium mb-1" style="">Tổng số phòng</p>
+                        <p class="text-xl font-bold text-gray-900" style="">12</p>
+                    </div>
+                    <div class="bg-blue-50 p-3 rounded-lg border border-blue-100 min-w-[120px]">
+                        <p class="text-xs text-blue-600 font-medium mb-1" style="">Đang thuê</p>
+                        <p class="text-xl font-bold text-blue-700" style="">8</p>
+                    </div>
+                    <div class="bg-green-50 p-3 rounded-lg border border-green-100 min-w-[120px]">
+                        <p class="text-xs text-green-600 font-medium mb-1" style="">Trống</p>
+                        <p class="text-xl font-bold text-green-700" style="">3</p>
+                    </div>
+                    <div class="bg-orange-50 p-3 rounded-lg border border-orange-100 min-w-[120px]">
+                        <p class="text-xs text-orange-600 font-medium mb-1" style="">Đang sửa chữa</p>
+                        <p class="text-xl font-bold text-orange-700" style="">1</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="p-8 custom-scrollbar max-w-7xl mx-auto w-full">
+            <div class="flex flex-wrap items-center justify-between gap-4 mb-8">
+                <div class="flex items-center gap-2 bg-white p-1 rounded-lg border border-gray-200 shadow-sm">
+                    <button class="px-3 py-1.5 text-sm font-medium bg-gray-100 text-gray-900 rounded-md shadow-sm"
+                        style="">Sơ đồ tầng</button>
+                    <button
+                        class="px-3 py-1.5 text-sm font-medium text-gray-500 hover:text-gray-900 hover:bg-gray-50 rounded-md transition-colors"
+                        style="">Danh sách</button>
+                </div>
+                <div class="flex items-center gap-4 text-sm">
+                    <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-blue-500"></span><span
+                            class="text-gray-600" style="">Trống</span></div>
+                    <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-green-500"></span><span
+                            class="text-gray-600" style="">Đang thuê</span></div>
+                    <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-orange-500"></span><span
+                            class="text-gray-600" style="">Đang sửa chữa</span></div>
+                    <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-red-500"></span><span
+                            class="text-gray-600" style="">Quá hạn</span></div>
+                </div>
+            </div>
+            <div class="space-y-8 pb-12"><!-- Floor 3 -->
+                <div class="relative bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+                    <div
+                        class="absolute left-0 top-0 bottom-0 w-12 bg-gray-50 border-r border-gray-200 flex items-center justify-center">
+                        <div class="-rotate-90 whitespace-nowrap text-sm font-bold text-gray-400 tracking-wider"
+                            style="">TẦNG 3</div>
+                    </div>
+                    <div class="ml-12 p-6">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                            <div class="group relative bg-white border border-gray-200 rounded-xl p-4 hover:shadow-md transition-all cursor-pointer hover:border-green-300"
+                                onclick="window.location.href='RoomDetail.html'">
+                                <div class="flex justify-between items-start mb-3">
+                                    <span class="text-lg font-bold text-gray-800" style="">301</span>
+                                    <span
+                                        class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-blue-100 text-blue-700"
+                                        style="">Đang thuê</span>
+                                </div>
+                                <div class="space-y-2">
+                                    <div class="flex items-center gap-2 text-sm text-gray-600">
+                                        <span class="material-symbols-outlined text-[18px] text-gray-400"
+                                            style="">person</span>
+                                        <span class="font-medium truncate" style="">Nguyễn Thị Mai</span>
+                                    </div>
+                                    <div class="flex items-center gap-2 text-xs text-gray-500">
+                                        <span class="material-symbols-outlined text-[16px] text-gray-400"
+                                            style="">calendar_today</span>
+                                        <span class="" style="">Hạn đóng: 5 ngày tới</span>
+                                    </div>
+                                </div>
+                                <div class="mt-4 pt-3 border-t border-gray-100 flex justify-between items-center">
+                                    <span class="text-xs font-semibold text-gray-400" style="">Phòng Tiêu chuẩn</span>
+                                    <span class="text-sm font-bold text-green-600" style="">8.0tr <span
+                                            class="text-xs font-normal text-gray-400" style="">/tháng</span></span>
+                                </div>
+                            </div>
+                            <div class="group relative bg-white border border-gray-200 rounded-xl p-4 hover:shadow-md transition-all cursor-pointer border-dashed hover:border-blue-300"
+                                onclick="window.location.href='RoomDetail.html'">
+                                <div class="flex justify-between items-start mb-3">
+                                    <span class="text-lg font-bold text-gray-800" style="">302</span>
+                                    <span
+                                        class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-green-100 text-green-700"
+                                        style="">Trống</span>
+                                </div>
+                                <div
+                                    class="space-y-2 py-2 flex flex-col items-center justify-center text-center h-[52px]">
+                                    <span class="text-xs text-green-600 font-medium px-3 py-1 rounded-full" style="">Sẵn
+                                        sàng cho thuê</span>
+                                </div>
+                                <div class="mt-4 pt-3 border-t border-gray-100 flex justify-between items-center">
+                                    <span class="text-xs font-semibold text-gray-400" style="">Phòng Tiêu chuẩn</span>
+                                    <span class="text-sm font-bold text-gray-600" style="">3.5tr <span
+                                            class="text-xs font-normal text-gray-400" style="">/tháng</span></span>
+                                </div>
+                                <div
+                                    class="absolute inset-0 transition-colors rounded-xl bg-blue-50/0 group-hover:bg-blue-50/30">
+                                </div>
+                            </div>
+                            <div class="group relative bg-white border border-gray-200 rounded-xl p-4 hover:shadow-md transition-all cursor-pointer hover:border-green-300"
+                                onclick="window.location.href='RoomDetail.html'">
+                                <div class="flex justify-between items-start mb-3">
+                                    <span class="text-lg font-bold text-gray-800" style="">303</span>
+                                    <span
+                                        class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-blue-100 text-blue-700"
+                                        style="">Đang thuê</span>
+                                </div>
+                                <div class="space-y-2">
+                                    <div class="flex items-center gap-2 text-sm text-gray-600">
+                                        <span class="material-symbols-outlined text-[18px] text-gray-400"
+                                            style="">person</span>
+                                        <span class="font-medium truncate" style="">Lê Văn Sơn</span>
+                                    </div>
+                                    <div class="flex items-center gap-2 text-xs text-gray-500">
+                                        <span class="material-symbols-outlined text-[16px] text-gray-400"
+                                            style="">calendar_today</span>
+                                        <span class="" style="">Kỳ hạn: <span class="text-green-600 font-bold"
+                                                style="">Đã thanh toán</span></span>
+                                    </div>
+                                </div>
+                                <div class="mt-4 pt-3 border-t border-gray-100 flex justify-between items-center">
+                                    <span class="text-xs font-semibold text-gray-400" style="">Phòng Góc</span>
+                                    <span class="text-sm font-bold text-green-600" style="">8.0tr <span
+                                            class="text-xs font-normal text-gray-400" style="">/tháng</span></span>
+                                </div>
+                            </div>
+                            <div class="group relative bg-gray-50 border border-gray-200 rounded-xl p-4 hover:shadow-md hover:border-orange-300 transition-all cursor-pointer opacity-90"
+                                onclick="window.location.href='RoomDetail.html'">
+                                <div class="flex justify-between items-start mb-3">
+                                    <span class="text-lg font-bold text-gray-500" style="">304</span>
+                                    <span
+                                        class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-orange-100 text-orange-700"
+                                        style="">Đang sửa chữa</span>
+                                </div>
+                                <div class="space-y-2">
+                                    <div class="flex items-center gap-2 text-sm text-gray-600">
+                                        <span class="material-symbols-outlined text-[18px] text-orange-400"
+                                            style="">plumbing</span>
+                                        <span class="font-medium truncate text-orange-800" style="">Sự cố rò rỉ
+                                            nước</span>
+                                    </div>
+                                    <div class="flex items-center gap-2 text-xs text-gray-500">
+                                        <span class="material-symbols-outlined text-[16px] text-gray-400"
+                                            style="">schedule</span>
+                                        <span class="" style="">Dự kiến xong: 2 ngày</span>
+                                    </div>
+                                </div>
+                                <div class="mt-4 pt-3 border-t border-gray-200 flex justify-between items-center">
+                                    <span class="text-xs font-semibold text-gray-400" style="">Phòng Tiêu chuẩn</span>
+                                    <span class="text-sm font-bold text-gray-400" style="">--</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Floor 2 -->
+                <div class="relative bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+                    <div
+                        class="absolute left-0 top-0 bottom-0 w-12 bg-gray-50 border-r border-gray-200 flex items-center justify-center">
+                        <div class="-rotate-90 whitespace-nowrap text-sm font-bold text-gray-400 tracking-wider"
+                            style="">TẦNG 2</div>
+                    </div>
+                    <div class="ml-12 p-6">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                            <div class="group relative bg-white border border-red-200 rounded-xl p-4 hover:shadow-md hover:border-red-400 transition-all cursor-pointer ring-1 ring-red-50"
+                                onclick="window.location.href='RoomDetail.html'">
+                                <div class="flex justify-between items-start mb-3">
+                                    <span class="text-lg font-bold text-gray-800" style="">201</span>
+                                    <span
+                                        class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-red-100 text-red-700"
+                                        style="">Quá hạn</span>
+                                </div>
+                                <div class="space-y-2">
+                                    <div class="flex items-center gap-2 text-sm text-gray-600">
+                                        <span class="material-symbols-outlined text-[18px] text-gray-400"
+                                            style="">person</span>
+                                        <span class="font-medium truncate" style="">Trần Văn A</span>
+                                    </div>
+                                    <div class="flex items-center gap-2 text-xs text-red-600 font-medium">
+                                        <span class="material-symbols-outlined text-[16px] fill-1"
+                                            style="">warning</span>
+                                        <span class="" style="">Trễ 3 ngày</span>
+                                    </div>
+                                </div>
+                                <div class="mt-4 pt-3 border-t border-gray-100 flex justify-between items-center">
+                                    <span class="text-xs font-semibold text-gray-400" style="">Phòng Deluxe</span>
+                                    <span class="text-sm font-bold text-red-600" style="">4.5tr <span
+                                            class="text-xs font-normal text-gray-400" style="">/tháng</span></span>
+                                </div>
+                            </div>
+                            <div class="group relative bg-white border border-gray-200 rounded-xl p-4 hover:shadow-md transition-all cursor-pointer hover:border-green-300"
+                                onclick="window.location.href='RoomDetail.html'">
+                                <div class="flex justify-between items-start mb-3">
+                                    <span class="text-lg font-bold text-gray-800" style="">202</span>
+                                    <span
+                                        class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-blue-100 text-blue-700"
+                                        style="">Đang thuê</span>
+                                </div>
+                                <div class="space-y-2">
+                                    <div class="flex items-center gap-2 text-sm text-gray-600">
+                                        <span class="material-symbols-outlined text-[18px] text-gray-400"
+                                            style="">person</span>
+                                        <span class="font-medium truncate" style="">Phạm Minh Tuấn</span>
+                                    </div>
+                                    <div class="flex items-center gap-2 text-xs text-gray-500">
+                                        <span class="material-symbols-outlined text-[16px] text-gray-400"
+                                            style="">calendar_today</span>
+                                        <span class="" style="">Hạn đóng: 10 ngày tới</span>
+                                    </div>
+                                </div>
+                                <div class="mt-4 pt-3 border-t border-gray-100 flex justify-between items-center">
+                                    <span class="text-xs font-semibold text-gray-400" style="">Phòng Deluxe</span>
+                                    <span class="text-sm font-bold text-green-600" style="">8.0tr <span
+                                            class="text-xs font-normal text-gray-400" style="">/tháng</span></span>
+                                </div>
+                            </div>
+                            <div class="group relative bg-white border border-gray-200 rounded-xl p-4 hover:shadow-md transition-all cursor-pointer hover:border-green-300"
+                                onclick="window.location.href='RoomDetail.html'">
+                                <div class="flex justify-between items-start mb-3">
+                                    <span class="text-lg font-bold text-gray-800" style="">203</span>
+                                    <span
+                                        class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-blue-100 text-blue-700"
+                                        style="">Đang thuê</span>
+                                </div>
+                                <div class="space-y-2">
+                                    <div class="flex items-center gap-2 text-sm text-gray-600">
+                                        <span class="material-symbols-outlined text-[18px] text-gray-400"
+                                            style="">person</span>
+                                        <span class="font-medium truncate" style="">Nguyễn Văn B</span>
+                                    </div>
+                                    <div class="flex items-center gap-2 text-xs text-gray-500">
+                                        <span class="material-symbols-outlined text-[16px] text-gray-400"
+                                            style="">calendar_today</span>
+                                        <span class="" style="">Hạn đóng: 15 ngày tới</span>
+                                    </div>
+                                </div>
+                                <div class="mt-4 pt-3 border-t border-gray-100 flex justify-between items-center">
+                                    <span class="text-xs font-semibold text-gray-400" style="">Phòng Deluxe</span>
+                                    <span class="text-sm font-bold text-green-600" style="">8.0tr <span
+                                            class="text-xs font-normal text-gray-400" style="">/tháng</span></span>
+                                </div>
+                            </div>
+                            <div class="group relative bg-white border border-gray-200 rounded-xl p-4 hover:shadow-md transition-all cursor-pointer border-dashed hover:border-blue-300"
+                                onclick="window.location.href='RoomDetail.html'">
+                                <div class="flex justify-between items-start mb-3">
+                                    <span class="text-lg font-bold text-gray-800" style="">204</span>
+                                    <span
+                                        class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-green-100 text-green-700"
+                                        style="">Trống</span>
+                                </div>
+                                <div
+                                    class="space-y-2 py-2 flex flex-col items-center justify-center text-center h-[52px]">
+                                    <span class="text-xs text-green-600 font-medium px-3 py-1 rounded-full" style="">Sẵn
+                                        sàng cho thuê</span>
+                                </div>
+                                <div class="mt-4 pt-3 border-t border-gray-100 flex justify-between items-center">
+                                    <span class="text-xs font-semibold text-gray-400" style="">Phòng Deluxe</span>
+                                    <span class="text-sm font-bold text-gray-600" style="">4.5tr <span
+                                            class="text-xs font-normal text-gray-400" style="">/tháng</span></span>
+                                </div>
+                                <div
+                                    class="absolute inset-0 transition-colors rounded-xl bg-blue-50/0 group-hover:bg-blue-50/30">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Floor 1 -->
+                <div class="relative bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+                    <div
+                        class="absolute left-0 top-0 bottom-0 w-12 bg-gray-50 border-r border-gray-200 flex items-center justify-center">
+                        <div class="-rotate-90 whitespace-nowrap text-sm font-bold text-gray-400 tracking-wider"
+                            style="">TẦNG 1</div>
+                    </div>
+                    <div class="ml-12 p-6">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                            <div class="group relative bg-white border border-gray-200 rounded-xl p-4 hover:shadow-md transition-all cursor-pointer hover:border-green-300"
+                                onclick="window.location.href='RoomDetail.html'">
+                                <div class="flex justify-between items-start mb-3">
+                                    <span class="text-lg font-bold text-gray-800" style="">101</span>
+                                    <span
+                                        class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-blue-100 text-blue-700"
+                                        style="">Đang thuê</span>
+                                </div>
+                                <div class="space-y-2">
+                                    <div class="flex items-center gap-2 text-sm text-gray-600">
+                                        <span class="material-symbols-outlined text-[18px] text-gray-400"
+                                            style="">person</span>
+                                        <span class="font-medium truncate" style="">Cty TNHH Store Front</span>
+                                    </div>
+                                    <div class="flex items-center gap-2 text-xs text-gray-500">
+                                        <span class="material-symbols-outlined text-[16px] text-gray-400"
+                                            style="">calendar_today</span>
+                                        <span class="" style="">Hết hạn: T12 2024</span>
+                                    </div>
+                                </div>
+                                <div class="mt-4 pt-3 border-t border-gray-100 flex justify-between items-center">
+                                    <span class="text-xs font-semibold text-gray-400" style="">Thương mại</span>
+                                    <span class="text-sm font-bold text-green-600" style="">8.0tr <span
+                                            class="text-xs font-normal text-gray-400" style="">/tháng</span></span>
+                                </div>
+                            </div>
+                            <div class="group relative bg-white border border-gray-200 rounded-xl p-4 hover:shadow-md transition-all cursor-pointer hover:border-green-300"
+                                onclick="window.location.href='RoomDetail.html'">
+                                <div class="flex justify-between items-start mb-3">
+                                    <span class="text-lg font-bold text-gray-800" style="">102</span>
+                                    <span
+                                        class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-blue-100 text-blue-700"
+                                        style="">Đang thuê</span>
+                                </div>
+                                <div class="space-y-2">
+                                    <div class="flex items-center gap-2 text-sm text-gray-600">
+                                        <span class="material-symbols-outlined text-[18px] text-gray-400"
+                                            style="">person</span>
+                                        <span class="font-medium truncate" style="">Quán Cà Phê</span>
+                                    </div>
+                                    <div class="flex items-center gap-2 text-xs text-gray-500">
+                                        <span class="material-symbols-outlined text-[16px] text-gray-400"
+                                            style="">calendar_today</span>
+                                        <span class="" style="">Hết hạn: T2 2025</span>
+                                    </div>
+                                </div>
+                                <div class="mt-4 pt-3 border-t border-gray-100 flex justify-between items-center">
+                                    <span class="text-xs font-semibold text-gray-400" style="">Thương mại</span>
+                                    <span class="text-sm font-bold text-green-600" style="">8.0tr <span
+                                            class="text-xs font-normal text-gray-400" style="">/tháng</span></span>
+                                </div>
+                            </div>
+                            <div class="group relative bg-white border border-gray-200 rounded-xl p-4 hover:shadow-md transition-all cursor-pointer border-dashed hover:border-blue-300"
+                                onclick="window.location.href='RoomDetail.html'">
+                                <div class="flex justify-between items-start mb-3">
+                                    <span class="text-lg font-bold text-gray-800" style="">103</span>
+                                    <span
+                                        class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-green-100 text-green-700"
+                                        style="">Trống</span>
+                                </div>
+                                <div
+                                    class="space-y-2 py-2 flex flex-col items-center justify-center text-center h-[52px]">
+                                    <span class="text-xs text-green-600 font-medium px-3 py-1 rounded-full" style="">Mới
+                                        sửa sang</span>
+                                </div>
+                                <div class="mt-4 pt-3 border-t border-gray-100 flex justify-between items-center">
+                                    <span class="text-xs font-semibold text-gray-400" style="">Studio</span>
+                                    <span class="text-sm font-bold text-gray-600" style="">5.0tr <span
+                                            class="text-xs font-normal text-gray-400" style="">/tháng</span></span>
+                                </div>
+                                <div
+                                    class="absolute inset-0 transition-colors rounded-xl bg-blue-50/0 group-hover:bg-blue-50/30">
+                                </div>
+                            </div>
+                            <div class="group relative bg-white border border-gray-200 rounded-xl p-4 hover:shadow-md transition-all cursor-pointer hover:border-green-300"
+                                onclick="window.location.href='RoomDetail.html'">
+                                <div class="flex justify-between items-start mb-3">
+                                    <span class="text-lg font-bold text-gray-800" style="">104</span>
+                                    <span
+                                        class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-blue-100 text-blue-700"
+                                        style="">Đang thuê</span>
+                                </div>
+                                <div class="space-y-2">
+                                    <div class="flex items-center gap-2 text-sm text-gray-600">
+                                        <span class="material-symbols-outlined text-[18px] text-gray-400"
+                                            style="">person</span>
+                                        <span class="font-medium truncate" style="">Nguyễn Văn C</span>
+                                    </div>
+                                    <div class="flex items-center gap-2 text-xs text-gray-500">
+                                        <span class="material-symbols-outlined text-[16px] text-gray-400"
+                                            style="">calendar_today</span>
+                                        <span class="" style="">Hạn đóng: 2 ngày tới</span>
+                                    </div>
+                                </div>
+                                <div class="mt-4 pt-3 border-t border-gray-100 flex justify-between items-center">
+                                    <span class="text-xs font-semibold text-gray-400" style="">Studio</span>
+                                    <span class="text-sm font-bold text-green-600" style="">8.0tr <span
+                                            class="text-xs font-normal text-gray-400" style="">/tháng</span></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+</body>
+
+</html>

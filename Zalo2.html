@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Rentify - Quản lý Zalo</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700;900&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#d46211",
+                        "primary-dark": "#a04a0b",
+                        "background-light": "#fcfaf8",
+                        "background-dark": "#221810",
+                        "zalo-blue": "#0068FF",
+                        "zalo-blue-hover": "#0054cc",
+                        "surface": "#efe7dd",
+                        "accent-brown": "#5c4033",
+                    },
+                    fontFamily: {
+                        "display": ["Lexend", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+    <style type="text/tailwindcss">
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        ::-webkit-scrollbar {
+            width: 12px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #d46211; 
+            border-radius: 6px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #a04a0b; 
+        }
+        .toggle-checkbox:checked {
+            @apply right-0 border-primary;
+            right: 0;
+            background-color: #d46211;
+        }
+        .toggle-checkbox:checked + .toggle-label {
+            @apply bg-primary/20;
+        }
+    </style>
+</head>
+
+<body
+    class="bg-surface dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 antialiased selection:bg-primary/20 selection:text-primary">
+    <div class="relative flex min-h-screen w-full flex-col overflow-x-hidden">
+        <header
+            class="sticky top-0 z-50 w-full border-b border-[#f3ece7] bg-white/90 backdrop-blur-md px-4 py-3 md:px-10">
+            <div class="mx-auto flex max-w-7xl items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-[#d46211] text-white">
+                        <span class="material-symbols-outlined">apartment</span>
+                    </div>
+                    <h2 class="text-xl font-bold tracking-tight text-[#1b130d] text-[24px] md:text-[28px]">Rentify</h2>
+                </div>
+                <nav class="hidden items-center gap-8 md:flex">
+                    <a class="text-[18px] font-medium text-[#1b130d] transition hover:text-[#d46211]"
+                        href="index.html">Trang Chủ</a>
+                    <a class="text-[18px] font-medium text-[#1b130d] transition hover:text-[#d46211]"
+                        href="MyMotel.html">Trọ Của Tôi</a>
+                    <a class="text-[18px] font-medium text-[#1b130d] transition hover:text-[#d46211]"
+                        href="RevenueMonth.html">Báo Cáo</a>
+                    <a class="text-[18px] font-medium text-[#1b130d] transition hover:text-[#d46211]"
+                        href="Zalo1.html">Dịch Vụ</a>
+                    <a class="text-[18px] font-medium text-[#1b130d] transition hover:text-[#d46211]" href="#">Hỗ
+                        Trợ</a>
+                </nav>
+                <div class="flex items-center gap-3">
+                    <button class="p-2 text-[#6b594e] hover:text-[#1b130d] transition-colors relative">
+                        <span class="material-symbols-outlined text-[24px]">notifications</span>
+                        <span
+                            class="absolute top-2 right-2 w-2 h-2 bg-red-500 rounded-full border-2 border-white"></span>
+                    </button>
+                    <div class="flex items-center gap-3 pl-2 border-l border-gray-200">
+                        <div class="hidden md:block text-right">
+                            <p class="text-sm font-bold text-[#1b130d]">Nguyễn Văn A</p>
+                            <p class="text-[12px] text-[#6b594e]">Chủ nhà</p>
+                        </div>
+                        <div
+                            class="h-10 w-10 rounded-full bg-[#d46211]/10 flex items-center justify-center text-[#d46211] border border-[#d46211]/20">
+                            <span class="material-symbols-outlined">person</span>
+                        </div>
+                        <button class="md:hidden p-2 text-[#1b130d]">
+                            <span class="material-symbols-outlined">menu</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+        <main class="flex-1 p-6 lg:p-10">
+            <div class="mx-auto max-w-5xl flex flex-col gap-8">
+                <nav class="flex items-center gap-2 text-accent-brown dark:text-slate-400">
+                    <a class="flex items-center gap-1 hover:text-primary transition-colors group" href="#">
+                        <span class="material-symbols-outlined text-xl">arrow_back</span>
+                        <span class="text-lg font-semibold uppercase tracking-wide">Quay lại Báo cáo</span>
+                    </a>
+                </nav>
+                <div class="flex flex-col gap-2">
+                    <h1 class="text-primary text-4xl lg:text-5xl font-black leading-tight tracking-tight">Thông báo phí
+                        qua Zalo</h1>
+                    <p class="text-accent-brown dark:text-slate-300 text-xl font-medium">Quản lý và gửi thông báo chi
+                        phí hàng tháng cho người thuê</p>
+                </div>
+                <div
+                    class="bg-white dark:bg-[#2c2219] rounded-xl shadow-md border-l-8 border-l-primary overflow-hidden">
+                    <div class="p-6 lg:p-8 flex flex-col md:flex-row gap-8 items-start justify-between">
+                        <div class="flex-1 space-y-4">
+                            <div class="flex items-center gap-3 mb-2">
+                                <span class="material-symbols-outlined text-primary text-3xl">description</span>
+                                <h2 class="text-2xl font-bold text-slate-800 dark:text-white">Mẫu thông báo phí</h2>
+                            </div>
+                            <div
+                                class="bg-slate-50 dark:bg-slate-800 p-6 rounded-lg border-2 border-slate-200 dark:border-slate-700">
+                                <p
+                                    class="text-xl lg:text-2xl font-medium leading-relaxed text-slate-700 dark:text-slate-200 italic">
+                                    "Chào <span class="text-primary font-bold">[Tên]</span>, Phòng <span
+                                        class="text-primary font-bold">[Số]</span>. Tổng chi phí tháng này: <span
+                                        class="text-primary font-bold">[Sum]</span>. Quét mã QR để thanh toán."
+                                </p>
+                            </div>
+                        </div>
+                        <div class="w-full md:w-auto flex flex-col justify-center">
+                            <button
+                                class="w-full md:w-auto flex items-center justify-center gap-3 bg-white border-2 border-primary text-primary hover:bg-primary/10 px-8 py-4 rounded-xl transition-all shadow-sm group">
+                                <span
+                                    class="material-symbols-outlined text-3xl group-hover:scale-110 transition-transform">edit</span>
+                                <span class="text-xl font-bold">Sửa mẫu tin</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div
+                    class="bg-white/80 dark:bg-[#2c2219]/80 backdrop-blur-sm rounded-2xl p-6 border-2 border-primary/20 flex flex-col md:flex-row items-center justify-between gap-4 shadow-sm ring-4 ring-primary/5">
+                    <div class="flex items-center gap-4">
+                        <div class="bg-primary/10 p-3 rounded-full">
+                            <span class="material-symbols-outlined text-primary text-3xl">auto_mode</span>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold text-slate-900 dark:text-white">Chế độ gửi tự động hàng tháng
+                            </h3>
+                            <p class="text-lg text-slate-600 dark:text-slate-400">Hệ thống sẽ tự động gửi thông báo phí
+                                vào ngày 1 mỗi tháng</p>
+                        </div>
+                    </div>
+                    <div
+                        class="relative inline-block w-20 h-10 align-middle select-none transition duration-200 ease-in">
+                        <input checked=""
+                            class="toggle-checkbox absolute block w-10 h-10 rounded-full bg-white border-4 border-slate-300 appearance-none cursor-pointer transition-all duration-300 right-10 checked:right-0"
+                            id="toggle" name="toggle" type="checkbox" />
+                        <label
+                            class="toggle-label block overflow-hidden h-10 rounded-full bg-slate-300 cursor-pointer transition-colors duration-300"
+                            for="toggle"></label>
+                    </div>
+                </div>
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 mt-4">
+                    <div class="flex flex-col gap-2">
+                        <h2 class="text-3xl font-bold text-slate-900 dark:text-white">Danh sách người thuê</h2>
+                        <p class="text-lg text-slate-600 dark:text-slate-400">Có <span
+                                class="font-bold text-red-600">3</span> người thuê cần gửi thông báo</p>
+                    </div>
+                    <button
+                        class="w-full md:w-auto flex items-center justify-center gap-3 bg-zalo-blue hover:bg-zalo-blue-hover text-white px-8 py-4 rounded-xl shadow-lg hover:shadow-xl transition-all active:scale-95">
+                        <span class="material-symbols-outlined text-3xl">send</span>
+                        <span class="text-xl font-bold">Gửi tất cả qua Zalo</span>
+                    </button>
+                </div>
+                <div class="flex flex-col gap-6 mb-12">
+                    <div
+                        class="bg-white dark:bg-[#2c2219] rounded-2xl p-6 shadow-md border border-slate-100 dark:border-slate-700 hover:shadow-lg transition-shadow">
+                        <div class="flex flex-col md:flex-row items-start md:items-center gap-6">
+                            <div
+                                class="flex-shrink-0 bg-primary/10 rounded-2xl w-24 h-24 flex flex-col items-center justify-center text-primary border-2 border-primary/20">
+                                <span class="text-sm font-semibold uppercase">Phòng</span>
+                                <span class="text-4xl font-black">101</span>
+                            </div>
+                            <div class="flex-1 w-full">
+                                <div class="flex justify-between items-start mb-2">
+                                    <div>
+                                        <h3 class="text-3xl font-bold text-slate-900 dark:text-white">Nguyễn Văn A</h3>
+                                        <p class="text-xl text-slate-500">123 Đường Láng, Hà Nội</p>
+                                    </div>
+                                    <div
+                                        class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300">
+                                        <span class="material-symbols-outlined text-lg">history</span>
+                                        <span class="font-medium">Chưa gửi</span>
+                                    </div>
+                                </div>
+                                <div class="flex items-baseline gap-4 mt-4">
+                                    <p class="text-xl text-slate-600 dark:text-slate-400 font-medium">Tổng cộng:</p>
+                                    <p class="text-4xl font-black text-red-600">3.270.000đ</p>
+                                </div>
+                            </div>
+                            <div class="w-full md:w-auto">
+                                <button
+                                    class="w-full flex items-center justify-center gap-3 bg-blue-50 hover:bg-blue-100 text-zalo-blue border-2 border-zalo-blue px-8 py-6 rounded-2xl transition-colors min-w-[220px]"
+                                    onclick="window.location.href='Zalo3.html'">
+                                    <span class="material-symbols-outlined text-4xl">chat</span>
+                                    <span class="text-2xl font-bold">Gửi qua Zalo</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div
+                        class="bg-white dark:bg-[#2c2219] rounded-2xl p-6 shadow-md border border-slate-100 dark:border-slate-700 hover:shadow-lg transition-shadow">
+                        <div class="flex flex-col md:flex-row items-start md:items-center gap-6">
+                            <div
+                                class="flex-shrink-0 bg-primary/10 rounded-2xl w-24 h-24 flex flex-col items-center justify-center text-primary border-2 border-primary/20">
+                                <span class="text-sm font-semibold uppercase">Phòng</span>
+                                <span class="text-4xl font-black">204</span>
+                            </div>
+                            <div class="flex-1 w-full">
+                                <div class="flex justify-between items-start mb-2">
+                                    <div>
+                                        <h3 class="text-3xl font-bold text-slate-900 dark:text-white">Trần Thị B</h3>
+                                        <p class="text-xl text-slate-500">123 Đường Láng, Hà Nội</p>
+                                    </div>
+                                    <div
+                                        class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300">
+                                        <span class="material-symbols-outlined text-lg">history</span>
+                                        <span class="font-medium">Chưa gửi</span>
+                                    </div>
+                                </div>
+                                <div class="flex items-baseline gap-4 mt-4">
+                                    <p class="text-xl text-slate-600 dark:text-slate-400 font-medium">Tổng cộng:</p>
+                                    <p class="text-4xl font-black text-red-600">4.320.000đ</p>
+                                </div>
+                            </div>
+                            <div class="w-full md:w-auto">
+                                <button
+                                    class="w-full flex items-center justify-center gap-3 bg-blue-50 hover:bg-blue-100 text-zalo-blue border-2 border-zalo-blue px-8 py-6 rounded-2xl transition-colors min-w-[220px]"
+                                    onclick="window.location.href='Zalo3.html'">
+                                    <span class="material-symbols-outlined text-4xl">chat</span>
+                                    <span class="text-2xl font-bold">Gửi qua Zalo</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div
+                    class="mt-4 p-6 bg-accent-brown/10 dark:bg-accent-brown/20 rounded-xl border border-accent-brown/20 flex items-start gap-4 mb-20">
+                    <span
+                        class="material-symbols-outlined text-accent-brown dark:text-primary text-4xl flex-shrink-0">lightbulb</span>
+                    <div>
+                        <h4 class="text-xl font-bold text-accent-brown dark:text-primary mb-2">Mẹo nhỏ cho Bác</h4>
+                        <p class="text-lg text-accent-brown/80 dark:text-slate-200 leading-relaxed">
+                            Bác có thể bật <b>"Chế độ gửi tự động hàng tháng"</b> ở trên để Rentify tự lo việc tính toán
+                            và gửi tin nhắn cho mọi người vào đúng ngày Bác chọn nhé.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+</body>
+
+</html>

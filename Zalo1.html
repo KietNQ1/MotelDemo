@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Rentify - Quản Lý Thu Tiền</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700;900&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#d46211",
+                        "primary-dark": "#a04a0b",
+                        "background-light": "#fcfaf8",
+                        "background-dark": "#221810",
+                        "zalo-blue": "#0068FF",
+                        "surface": "#efe7dd",
+                    },
+                    fontFamily: {
+                        "display": ["Lexend", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+    <style type="text/tailwindcss">
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        ::-webkit-scrollbar {
+            width: 12px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #d46211; 
+            border-radius: 6px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #a04a0b; 
+        }
+    </style>
+</head>
+
+<body
+    class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 antialiased selection:bg-primary/20 selection:text-primary">
+    <div class="relative flex min-h-screen w-full flex-col overflow-x-hidden">
+        <header
+            class="sticky top-0 z-50 w-full border-b border-[#f3ece7] bg-white/90 backdrop-blur-md px-4 py-3 md:px-10">
+            <div class="mx-auto flex max-w-7xl items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-[#d46211] text-white">
+                        <span class="material-symbols-outlined">apartment</span>
+                    </div>
+                    <h2 class="text-xl font-bold tracking-tight text-[#1b130d] text-[24px] md:text-[28px]">Rentify</h2>
+                </div>
+                <nav class="hidden items-center gap-8 md:flex">
+                    <a class="text-[18px] font-medium text-[#1b130d] transition hover:text-[#d46211]"
+                        href="index.html">Trang Chủ</a>
+                    <a class="text-[18px] font-medium text-[#1b130d] transition hover:text-[#d46211]"
+                        href="MyMotel.html">Trọ Của Tôi</a>
+                    <a class="text-[18px] font-medium text-[#1b130d] transition hover:text-[#d46211]"
+                        href="RevenueMonth.html">Báo Cáo</a>
+                    <a class="text-[18px] font-medium text-[#1b130d] transition hover:text-[#d46211]"
+                        href="Zalo1.html">Dịch Vụ</a>
+                    <a class="text-[18px] font-medium text-[#1b130d] transition hover:text-[#d46211]" href="#">Hỗ
+                        Trợ</a>
+                </nav>
+                <div class="flex items-center gap-3">
+                    <button class="p-2 text-[#6b594e] hover:text-[#1b130d] transition-colors relative">
+                        <span class="material-symbols-outlined text-[24px]">notifications</span>
+                        <span
+                            class="absolute top-2 right-2 w-2 h-2 bg-red-500 rounded-full border-2 border-white"></span>
+                    </button>
+                    <div class="flex items-center gap-3 pl-2 border-l border-gray-200">
+                        <div class="hidden md:block text-right">
+                            <p class="text-sm font-bold text-[#1b130d]">Nguyễn Văn A</p>
+                            <p class="text-[12px] text-[#6b594e]">Chủ nhà</p>
+                        </div>
+                        <div
+                            class="h-10 w-10 rounded-full bg-[#d46211]/10 flex items-center justify-center text-[#d46211] border border-[#d46211]/20">
+                            <span class="material-symbols-outlined">person</span>
+                        </div>
+                        <button class="md:hidden p-2 text-[#1b130d]">
+                            <span class="material-symbols-outlined">menu</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+        <main class="flex-1 bg-surface dark:bg-background-dark p-6 lg:p-10">
+            <div class="mx-auto max-w-7xl flex flex-col gap-8">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+                    <div class="flex flex-col gap-2">
+                        <h1 class="text-primary text-4xl lg:text-5xl font-black leading-tight tracking-tight uppercase">
+                            Quản Lý Thu Tiền</h1>
+                        <p class="text-[#5c4033] dark:text-slate-300 text-xl font-medium">Theo dõi thời gian khách đã
+                            đọc tin nhắn và quản lý việc thu tiền</p>
+                    </div>
+                    <div class="flex flex-col sm:flex-row items-center gap-4">
+                        <button
+                            class="flex items-center justify-center gap-3 px-6 py-4 bg-primary text-white hover:bg-primary-dark rounded-xl transition-all font-bold text-lg shadow-lg ring-4 ring-primary/10 max-w-[240px] text-center leading-tight"
+                            onclick="window.location.href='Zalo2.html'">
+                            <span class="material-symbols-outlined text-2xl flex-shrink-0">send_to_mobile</span>
+                            <span>Quản lý gửi thông báo</span>
+                        </button>
+                        <div
+                            class="flex items-center gap-4 bg-white dark:bg-[#2c2219] px-6 py-3 rounded-xl border border-primary/20 shadow-sm h-[72px]">
+                            <span class="text-slate-700 dark:text-slate-300 font-bold text-lg">Gửi tự động</span>
+                            <button class="relative inline-flex h-8 w-14 items-center rounded-full bg-primary">
+                                <span
+                                    class="translate-x-7 inline-block h-6 w-6 transform rounded-full bg-white transition"></span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                    <div
+                        class="bg-white dark:bg-[#2c2219] p-6 rounded-xl shadow-sm border border-slate-100 dark:border-slate-700 flex flex-col gap-1">
+                        <span class="text-slate-600 dark:text-slate-400 font-bold text-lg">Tổng số phòng</span>
+                        <p class="text-4xl font-black text-slate-900 dark:text-white">20 <span
+                                class="text-xl font-normal text-slate-500">phòng</span></p>
+                        <span class="text-slate-400 text-sm font-bold italic">Danh sách đang quản lý</span>
+                    </div>
+                    <div
+                        class="bg-white dark:bg-[#2c2219] p-6 rounded-xl shadow-sm border border-slate-100 dark:border-slate-700 flex flex-col gap-1">
+                        <span class="text-slate-600 dark:text-slate-400 font-bold text-lg">Trạng thái gửi</span>
+                        <p class="text-4xl font-black text-primary">15/20</p>
+                        <div class="w-full bg-slate-100 dark:bg-slate-800 h-3 rounded-full mt-2 overflow-hidden">
+                            <div class="bg-primary h-3 rounded-full w-[75%]"></div>
+                        </div>
+                        <span class="text-slate-500 text-sm font-bold mt-1">5 phòng chưa gửi tháng này</span>
+                    </div>
+                    <div
+                        class="bg-white dark:bg-[#2c2219] p-6 rounded-xl shadow-sm border border-slate-100 dark:border-slate-700 flex flex-col gap-1">
+                        <span class="text-slate-600 dark:text-slate-400 font-bold text-lg">Tỷ lệ đọc tin</span>
+                        <p class="text-4xl font-black text-blue-600">10 <span
+                                class="text-xl font-normal text-slate-500">đã xem</span></p>
+                        <span class="text-green-600 text-base font-bold flex items-center gap-1">
+                            <span class="material-symbols-outlined text-sm font-bold">visibility</span> 50% người thuê
+                            đã xem
+                        </span>
+                    </div>
+                    <div
+                        class="bg-white dark:bg-[#2c2219] p-6 rounded-xl shadow-sm border border-slate-100 dark:border-slate-700 flex flex-col gap-1 border-l-4 border-l-red-500">
+                        <span class="text-red-600 dark:text-red-400 font-bold text-lg">Chưa thanh toán</span>
+                        <p class="text-4xl font-black text-red-500">12 <span
+                                class="text-xl font-normal text-slate-500">còn nợ</span></p>
+                        <span class="text-red-400 text-sm font-bold">Bác cần nhắc nhở thêm</span>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    <div class="lg:col-span-2 flex flex-col gap-6">
+                        <div class="flex items-center justify-between">
+                            <h2 class="text-3xl font-black text-slate-900 dark:text-white">Việc cần lầm hôm nay</h2>
+                            <div class="flex gap-2">
+                                <button
+                                    class="px-5 py-3 bg-white dark:bg-slate-800 rounded-xl border-2 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 font-bold text-lg hover:bg-slate-50 flex items-center gap-2 transition-all">
+                                    <span class="material-symbols-outlined text-2xl font-bold">refresh</span> Làm mới
+                                </button>
+                            </div>
+                        </div>
+                        <div
+                            class="bg-white dark:bg-[#2c2219] rounded-xl shadow-xl border border-slate-100 dark:border-slate-700 overflow-hidden">
+                            <div class="overflow-x-auto">
+                                <table class="w-full text-left border-collapse">
+                                    <thead class="bg-slate-50 dark:bg-slate-800/50">
+                                        <tr>
+                                            <th class="p-5 text-xl font-bold text-slate-700 dark:text-slate-300">Phòng
+                                            </th>
+                                            <th class="p-5 text-xl font-bold text-slate-700 dark:text-slate-300">Người
+                                                thuê</th>
+                                            <th class="p-5 text-xl font-bold text-slate-700 dark:text-slate-300">Zalo
+                                            </th>
+                                            <th class="p-5 text-xl font-bold text-slate-700 dark:text-slate-300">Phí
+                                                phòng</th>
+                                            <th
+                                                class="p-5 text-xl font-bold text-slate-700 dark:text-slate-300 text-center">
+                                                Hành động</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="divide-y divide-slate-100 dark:divide-slate-700">
+                                        <tr
+                                            class="hover:bg-slate-50 dark:hover:bg-slate-800/30 transition-colors bg-red-50/30 dark:bg-red-900/10">
+                                            <td class="p-5 text-2xl font-bold text-primary">302</td>
+                                            <td class="p-5 text-xl font-bold text-slate-900 dark:text-white">Lê Văn C
+                                            </td>
+                                            <td class="p-5">
+                                                <div class="flex flex-col">
+                                                    <div
+                                                        class="flex items-center gap-2 text-blue-600 font-bold text-lg">
+                                                        <span class="material-symbols-outlined text-2xl">done_all</span>
+                                                        Đã đọc
+                                                    </div>
+                                                    <span class="text-sm font-bold text-blue-400/80 ml-8">(đã 2
+                                                        ngày)</span>
+                                                </div>
+                                            </td>
+                                            <td class="p-5">
+                                                <div class="flex flex-col">
+                                                    <span class="text-xl font-black text-red-600">4.200.000đ</span>
+                                                    <span class="text-sm font-bold text-red-400">Chưa đóng</span>
+                                                </div>
+                                            </td>
+                                            <td class="p-5 text-center">
+                                                <button
+                                                    class="flex items-center justify-center gap-2 mx-auto px-5 py-3 bg-primary text-white hover:bg-primary-dark rounded-xl transition-all font-bold text-lg shadow-md">
+                                                    <span class="material-symbols-outlined text-2xl">qr_code_2</span>
+                                                    Gửi lại QR
+                                                </button>
+                                            </td>
+                                        </tr>
+                                        <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/30 transition-colors">
+                                            <td class="p-5 text-2xl font-bold text-primary">405</td>
+                                            <td class="p-5 text-xl font-bold text-slate-900 dark:text-white">Phạm Văn D
+                                            </td>
+                                            <td class="p-5">
+                                                <div class="flex flex-col">
+                                                    <div
+                                                        class="flex items-center gap-2 text-slate-400 font-bold text-lg italic">
+                                                        <span class="material-symbols-outlined text-2xl">check</span> Đã
+                                                        gửi
+                                                    </div>
+                                                    <span class="text-sm font-bold text-slate-400/80 ml-8">(đã 5
+                                                        giờ)</span>
+                                                </div>
+                                            </td>
+                                            <td class="p-5">
+                                                <div class="flex flex-col">
+                                                    <span class="text-xl font-black text-red-600">3.850.000đ</span>
+                                                    <span class="text-sm font-bold text-red-400">Chưa đóng</span>
+                                                </div>
+                                            </td>
+                                            <td class="p-5 text-center">
+                                                <button
+                                                    class="flex items-center justify-center gap-2 mx-auto px-5 py-3 bg-zalo-blue/10 hover:bg-zalo-blue/20 text-zalo-blue rounded-xl transition-colors font-bold text-lg border-2 border-zalo-blue/20">
+                                                    <span
+                                                        class="material-symbols-outlined text-2xl">notification_important</span>
+                                                    Nhắc lại
+                                                </button>
+                                            </td>
+                                        </tr>
+                                        <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/30 transition-colors">
+                                            <td class="p-5 text-2xl font-bold text-primary">501</td>
+                                            <td class="p-5 text-xl font-bold text-slate-900 dark:text-white">Hoàng Văn E
+                                            </td>
+                                            <td class="p-5">
+                                                <div class="flex items-center gap-2 text-slate-300 font-bold text-lg">
+                                                    <span class="material-symbols-outlined text-2xl">close</span> Chưa
+                                                    gửi
+                                                </div>
+                                            </td>
+                                            <td class="p-5">
+                                                <div class="flex flex-col">
+                                                    <span class="text-xl font-black text-slate-500">4.500.000đ</span>
+                                                    <span class="text-sm font-bold text-slate-400">Đang chờ</span>
+                                                </div>
+                                            </td>
+                                            <td class="p-5 text-center">
+                                                <button
+                                                    class="flex items-center justify-center gap-2 mx-auto px-5 py-3 bg-zalo-blue text-white hover:bg-blue-700 rounded-xl transition-all font-bold text-lg shadow-md">
+                                                    <span class="material-symbols-outlined text-2xl">send</span> Gửi
+                                                    thông báo
+                                                </button>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-1 flex flex-col gap-6">
+                        <h2 class="text-3xl font-black text-slate-900 dark:text-white">Xem trước Zalo</h2>
+                        <div
+                            class="bg-white dark:bg-[#2c2219] rounded-xl shadow-2xl border border-slate-200 dark:border-slate-700 overflow-hidden sticky top-24">
+                            <div class="bg-zalo-blue p-5 flex items-center justify-between text-white">
+                                <div class="flex items-center gap-3">
+                                    <span class="material-symbols-outlined text-2xl">chat</span>
+                                    <span class="font-bold text-xl uppercase tracking-wider">Tin nhắn gửi đi</span>
+                                </div>
+                            </div>
+                            <div class="p-4 bg-[#eef0f8] dark:bg-[#1e1e1e] min-h-[580px] flex flex-col items-end gap-3">
+                                <div
+                                    class="bg-white dark:bg-[#2c2219] p-5 rounded-l-2xl rounded-tr-2xl shadow-lg w-full border border-slate-100 dark:border-slate-700 ring-1 ring-slate-100">
+                                    <p
+                                        class="text-slate-800 dark:text-slate-200 text-lg font-medium mb-4 leading-relaxed">
+                                        Chào bác/anh/chị, Rentify xin gửi thông báo chi tiết phí phòng tháng này:
+                                    </p>
+                                    <div
+                                        class="bg-slate-50 dark:bg-[#3d2f23] p-5 rounded-xl border-2 border-slate-100 dark:border-slate-600 mb-6 space-y-2">
+                                        <div
+                                            class="flex justify-between border-b border-slate-200 dark:border-slate-600 pb-2 mb-2">
+                                            <span
+                                                class="text-slate-500 dark:text-slate-400 text-lg font-bold">Phòng:</span>
+                                            <span class="font-black text-2xl text-primary">302</span>
+                                        </div>
+                                        <div class="flex justify-between text-base">
+                                            <span class="text-slate-600 dark:text-slate-400 font-medium">Tiền
+                                                phòng:</span>
+                                            <span class="font-bold text-slate-800 dark:text-slate-200">3.500.000đ</span>
+                                        </div>
+                                        <div class="flex justify-between text-base">
+                                            <span class="text-slate-600 dark:text-slate-400 font-medium">Tiền
+                                                Điện:</span>
+                                            <span class="font-bold text-slate-800 dark:text-slate-200">450.000đ</span>
+                                        </div>
+                                        <div
+                                            class="flex justify-between pt-3 mt-1 border-t border-slate-200 dark:border-slate-600">
+                                            <span
+                                                class="text-slate-900 dark:text-white text-lg font-black uppercase">Tổng
+                                                cộng:</span>
+                                            <span
+                                                class="font-black text-2xl text-primary bg-primary/10 px-2 py-1 rounded">4.200.000đ</span>
+                                        </div>
+                                    </div>
+                                    <div
+                                        class="w-full bg-primary/5 rounded-2xl p-6 flex flex-col items-center justify-center border-2 border-dashed border-primary/30 relative overflow-hidden">
+                                        <div class="bg-white p-4 rounded-xl shadow-md border-2 border-primary/10">
+                                            <span
+                                                class="material-symbols-outlined text-[100px] text-slate-800">qr_code_2</span>
+                                        </div>
+                                        <div class="mt-4 text-center">
+                                            <p class="text-primary font-black text-xl mb-1 uppercase tracking-tighter">
+                                                Quét mã thanh toán</p>
+                                            <p
+                                                class="text-slate-500 text-sm font-bold bg-white/50 px-3 py-1 rounded-full border border-slate-200">
+                                                VietQR - Ngân hàng Vietinbank</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="flex flex-col items-end gap-1">
+                                    <span
+                                        class="text-xs text-slate-400 font-black mr-2 uppercase flex items-center gap-1">
+                                        Đã gửi <span class="material-symbols-outlined text-sm">done_all</span>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+        <footer class="bg-white dark:bg-[#1a120b] border-t border-slate-200 dark:border-slate-800 py-8 px-10">
+            <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
+                <div class="flex items-center gap-3">
+                    <div class="size-6 text-primary/60">
+                        <svg class="w-full h-full" fill="none" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M6 6H42L36 24L42 42H6L12 24L6 6Z" fill="currentColor"></path>
+                        </svg>
+                    </div>
+                    <span class="text-slate-400 font-bold">© 2024 Rentify - Quản lý thu phí chuyên nghiệp</span>
+                </div>
+                <div class="flex gap-8">
+                    <a class="text-slate-500 hover:text-primary font-bold transition-colors" href="#">Hướng dẫn</a>
+                    <a class="text-slate-500 hover:text-primary font-bold transition-colors" href="#">Hỗ trợ 24/7</a>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+</body>
+
+</html>

@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+
+<html lang="vi">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Danh Sách Nhà Trọ Của Tôi - Rentify</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap"
+        rel="stylesheet" />
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            50: '#fff7ed',
+                            100: '#ffedd5',
+                            200: '#fed7aa',
+                            300: '#fdba74',
+                            400: '#fb923c',
+                            500: '#f97316',
+                            600: '#ea580c', // Main Orange from reference
+                            700: '#c2410c',
+                            800: '#9a3412',
+                            900: '#7c2d12',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .no-scrollbar::-webkit-scrollbar {
+                display: none;
+            }
+            .no-scrollbar {
+                -ms-overflow-style: none;
+                scrollbar-width: none;
+            }
+        }
+    </style>
+</head>
+
+<body class="bg-slate-50 font-sans text-slate-800 flex flex-col">
+    <header class="sticky top-0 z-50 w-full border-b border-[#f3ece7] bg-white/90 backdrop-blur-md px-4 py-3 md:px-10">
+        <div class="mx-auto flex max-w-7xl items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-[#d46211] text-white">
+                    <span class="material-symbols-outlined">apartment</span>
+                </div>
+                <h2 class="text-xl font-bold tracking-tight text-[#1b130d] text-[24px] md:text-[28px]">Rentify</h2>
+            </div>
+            <nav class="hidden items-center gap-8 md:flex">
+                <a class="text-[18px] font-medium text-[#1b130d] transition hover:text-[#d46211]"
+                    href="index.html">Trang Chủ</a>
+                <a class="text-[18px] font-medium text-[#1b130d] transition hover:text-[#d46211]"
+                    href="MyMotel.html">Trọ Của Tôi</a>
+                <a class="text-[18px] font-medium text-[#1b130d] transition hover:text-[#d46211]"
+                    href="RevenueMonth.html">Báo Cáo</a>
+                <a class="text-[18px] font-medium text-[#1b130d] transition hover:text-[#d46211]" href="Zalo1.html">Dịch
+                    Vụ</a>
+                <a class="text-[18px] font-medium text-[#1b130d] transition hover:text-[#d46211]" href="#">Hỗ Trợ</a>
+            </nav>
+            <div class="flex items-center gap-3">
+                <button class="p-2 text-[#6b594e] hover:text-[#1b130d] transition-colors relative">
+                    <span class="material-symbols-outlined text-[24px]">notifications</span>
+                    <span class="absolute top-2 right-2 w-2 h-2 bg-red-500 rounded-full border-2 border-white"></span>
+                </button>
+                <div class="flex items-center gap-3 pl-2 border-l border-gray-200">
+                    <div class="hidden md:block text-right">
+                        <p class="text-sm font-bold text-[#1b130d]">Nguyễn Văn A</p>
+                        <p class="text-[12px] text-[#6b594e]">Chủ nhà</p>
+                    </div>
+                    <div
+                        class="h-10 w-10 rounded-full bg-[#d46211]/10 flex items-center justify-center text-[#d46211] border border-[#d46211]/20">
+                        <span class="material-symbols-outlined">person</span>
+                    </div>
+                    <button class="md:hidden p-2 text-[#1b130d]">
+                        <span class="material-symbols-outlined">menu</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+    <main class="flex flex-col relative max-w-7xl mx-auto w-full">
+        <div class="p-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                <div class="bg-white p-6 rounded-xl border border-slate-100 shadow-sm flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-full bg-blue-50 flex items-center justify-center text-blue-600">
+                        <span class="material-symbols-outlined">apartment</span>
+                    </div>
+                    <div>
+                        <p class="text-sm text-slate-500 font-medium">Tổng số nhà trọ</p>
+                        <p class="text-2xl font-bold text-slate-900">4</p>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-xl border border-slate-100 shadow-sm flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-full bg-green-50 flex items-center justify-center text-green-600">
+                        <span class="material-symbols-outlined">bedroom_parent</span>
+                    </div>
+                    <div>
+                        <p class="text-sm text-slate-500 font-medium">Tổng số phòng</p>
+                        <p class="text-2xl font-bold text-slate-900">42</p>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-xl border border-slate-100 shadow-sm flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-full bg-primary-50 flex items-center justify-center text-primary-600">
+                        <span class="material-symbols-outlined">pie_chart</span>
+                    </div>
+                    <div>
+                        <p class="text-sm text-slate-500 font-medium">Tỷ lệ lấp đầy</p>
+                        <p class="text-2xl font-bold text-slate-900">88%</p>
+                    </div>
+                </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3 gap-6">
+                <div class="bg-white rounded-xl border border-slate-200 shadow-sm hover:shadow-md transition-shadow overflow-hidden group cursor-pointer"
+                    onclick="window.location.href='MotelDetail.html'">
+                    <div class="h-40 bg-slate-100 relative">
+                        <img alt="Property"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuDH9O5oxMavgi-qmxogVKg4ptLnEM50Yy1hZCpO3XKLp-rE0YuOnz1-gzk01O765ve7y35etyO3lKNUqiV0zzuZYtirkADvZhArnx7f26IN2rcTx9ifBE2IWTn4bMiQWKzcsVO6TuqJb3z8EGxpmS1kZ7FxZJHrOAzIvvXhr1egpZG2CCzzD1JY3cYyBku_mHvzz481CBXLoyvJjfNdsF2MTzDo_j_-XjKkxWNC2kV4w7JurUJ-sSZjOJLOhBTt61fnHjj3Rcuh4iWC" />
+                        <div
+                            class="absolute top-3 right-3 bg-white/90 backdrop-blur-sm px-2 py-1 rounded text-xs font-semibold text-green-600 flex items-center gap-1 shadow-sm">
+                            <span class="w-1.5 h-1.5 rounded-full bg-green-500"></span> Hoạt động
+                        </div>
+                    </div>
+                    <div class="p-5">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-lg font-bold text-slate-900">Chung cư Sunnyvale</h3>
+                            <button class="text-slate-400 hover:text-primary-600"><span
+                                    class="material-symbols-outlined">more_vert</span></button>
+                        </div>
+                        <p class="text-sm text-slate-500 flex items-center gap-1 mb-4">
+                            <span class="material-symbols-outlined text-[16px]">location_on</span>
+                            123 Đường Nắng Mai, Quận 1, TP.HCM
+                        </p>
+                        <div class="grid grid-cols-2 gap-4 py-4 border-t border-slate-100">
+                            <div>
+                                <p class="text-xs text-slate-400 font-medium uppercase tracking-wider">Số phòng</p>
+                                <p class="text-base font-semibold text-slate-700">12 Phòng</p>
+                            </div>
+                            <div>
+                                <p class="text-xs text-slate-400 font-medium uppercase tracking-wider">Lấp đầy</p>
+                                <p class="text-base font-semibold text-green-600">100%</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl border border-slate-200 shadow-sm hover:shadow-md transition-shadow overflow-hidden group cursor-pointer"
+                    onclick="window.location.href='MotelDetail.html'">
+                    <div class="h-40 bg-slate-100 relative">
+                        <img alt="Property"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuCOeZ-s4xkeitDIHa_Txzs6ailGHwOyjyVii50zj-ctPcijVSpiuQm7TLD-tO7DN_poMKqMv-zNZbOmJr7Vg2P9MHBOB831pTcGVS3oFKvw7EpMar_9HgbJtEFdLM0Pq2AMxVlOO41slbKve-QgkSpLr5hNCIVOBlMMbtIpQ5uPHDkmopXElFKEFIdYm8llg4oDI7QXv5dmjyAl30bxPsr_DSuQo6c-buyQPBV7693sRGaaDON39THySKC10wq4qyGpNRzYozw29f69" />
+                        <div
+                            class="absolute top-3 right-3 bg-white/90 backdrop-blur-sm px-2 py-1 rounded text-xs font-semibold text-green-600 flex items-center gap-1 shadow-sm">
+                            <span class="w-1.5 h-1.5 rounded-full bg-green-500"></span> Hoạt động
+                        </div>
+                    </div>
+                    <div class="p-5">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-lg font-bold text-slate-900">Nhà trọ Lá Xanh</h3>
+                            <button class="text-slate-400 hover:text-primary-600"><span
+                                    class="material-symbols-outlined">more_vert</span></button>
+                        </div>
+                        <p class="text-sm text-slate-500 flex items-center gap-1 mb-4">
+                            <span class="material-symbols-outlined text-[16px]">location_on</span>
+                            45 Đường Cây Xanh, Quận 3, TP.HCM
+                        </p>
+                        <div class="grid grid-cols-2 gap-4 py-4 border-t border-slate-100">
+                            <div>
+                                <p class="text-xs text-slate-400 font-medium uppercase tracking-wider">Số phòng</p>
+                                <p class="text-base font-semibold text-slate-700">20 Phòng</p>
+                            </div>
+                            <div>
+                                <p class="text-xs text-slate-400 font-medium uppercase tracking-wider">Lấp đầy</p>
+                                <p class="text-base font-semibold text-orange-500">85%</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl border border-slate-200 shadow-sm hover:shadow-md transition-shadow overflow-hidden group cursor-pointer"
+                    onclick="window.location.href='MotelDetail.html'">
+                    <div class="h-40 bg-slate-100 relative">
+                        <img alt="Property"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuByWveVltmDHHzHon75XOSkhquOCsySepvPTP7_cXHBjz9LLeN4vWC7Oj6_9-4L_aQnkJQHVSozSwyc9xZuxe_8n-CIbFKcQvAmp7YyhtIyBThblShTe6_cK8_4GtRzpWqWnSUHOV162BJuRkQDIpnL3fq4R153g13PsHV0JsmnmInjd3EoryGa2UbLH6YAxDzz7aMkhN3dLHDSerZDUDhE_kXkzWaUVRl49m3zZ7R4yeo3_Sq3yAf5ZAQ_CgQQRVr8Ty2c6a96TitU" />
+                        <div
+                            class="absolute top-3 right-3 bg-white/90 backdrop-blur-sm px-2 py-1 rounded text-xs font-semibold text-slate-600 flex items-center gap-1 shadow-sm">
+                            <span class="w-1.5 h-1.5 rounded-full bg-slate-400"></span> Bảo trì
+                        </div>
+                    </div>
+                    <div class="p-5">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-lg font-bold text-slate-900">Khu Riverview</h3>
+                            <button class="text-slate-400 hover:text-primary-600"><span
+                                    class="material-symbols-outlined">more_vert</span></button>
+                        </div>
+                        <p class="text-sm text-slate-500 flex items-center gap-1 mb-4">
+                            <span class="material-symbols-outlined text-[16px]">location_on</span>
+                            88 Đường Bờ Sông, TP. Thủ Đức
+                        </p>
+                        <div class="grid grid-cols-2 gap-4 py-4 border-t border-slate-100">
+                            <div>
+                                <p class="text-xs text-slate-400 font-medium uppercase tracking-wider">Số phòng</p>
+                                <p class="text-base font-semibold text-slate-700">10 Phòng</p>
+                            </div>
+                            <div>
+                                <p class="text-xs text-slate-400 font-medium uppercase tracking-wider">Lấp đầy</p>
+                                <p class="text-base font-semibold text-slate-500">0%</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="border-2 border-dashed border-slate-300 rounded-xl flex flex-col items-center justify-center p-8 cursor-pointer hover:border-primary-400 hover:bg-primary-50/30 transition-all group min-h-[380px]"
+                    onclick="document.getElementById('createMotelModal').classList.remove('hidden')">
+                    <div
+                        class="w-16 h-16 rounded-full bg-slate-100 group-hover:bg-primary-100 flex items-center justify-center mb-4 transition-colors">
+                        <span
+                            class="material-symbols-outlined text-slate-400 group-hover:text-primary-600 text-3xl">add_home_work</span>
+                    </div>
+                    <h3 class="text-lg font-semibold text-slate-600 group-hover:text-primary-700 mb-1">Thêm nhà trọ mới
+                    </h3>
+                    <p class="text-sm text-slate-400 text-center">Thiết lập khu trọ hoặc tòa nhà chung cư mới</p>
+                </div>
+            </div>
+        </div>
+    </main>
+    <div aria-labelledby="modal-title" aria-modal="true" class="hidden fixed inset-0 z-50 overflow-y-auto"
+        id="createMotelModal" role="dialog">
+        <div class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm transition-opacity"></div>
+        <div class="flex min-h-full items-end justify-center p-0 md:items-center md:p-4 text-center sm:p-0">
+            <div
+                class="relative transform overflow-hidden rounded-lg bg-white text-left shadow-xl transition-all sm:my-8 sm:w-full sm:max-w-4xl border-t-4 border-primary-600">
+                <button class="absolute top-4 right-4 text-slate-400 hover:text-slate-600"
+                    onclick="document.getElementById('createMotelModal').classList.add('hidden')">
+                    <span class="material-symbols-outlined">close</span>
+                </button>
+                <div class="px-4 pb-4 pt-5 sm:p-6 sm:pb-4">
+                    <div class="sm:flex sm:items-start flex-col">
+                        <div class="w-full mb-6">
+                            <h3 class="text-2xl font-bold leading-6 text-slate-900 mb-2" id="modal-title">Tạo nhà trọ
+                                mới</h3>
+                            <p class="text-sm text-slate-500">Điền thông tin chi tiết để thiết lập hệ thống quản lý nhà
+                                trọ của bạn.</p>
+                        </div>
+                        <div class="w-full mb-8">
+                            <div class="flex items-center justify-between relative">
+                                <div class="absolute left-0 top-1/2 -translate-y-1/2 w-full h-1 bg-slate-100 -z-10">
+                                </div>
+                                <div class="flex flex-col items-center gap-2 bg-white px-2 z-10">
+                                    <div
+                                        class="w-8 h-8 rounded-full bg-primary-600 text-white flex items-center justify-center font-bold text-sm">
+                                        1</div>
+                                    <span class="text-xs font-semibold text-primary-700">Thông tin cơ bản</span>
+                                </div>
+                                <div class="flex flex-col items-center gap-2 bg-white px-2 z-10">
+                                    <div
+                                        class="w-8 h-8 rounded-full bg-slate-200 text-slate-500 flex items-center justify-center font-bold text-sm">
+                                        2</div>
+                                    <span class="text-xs font-medium text-slate-500">Dịch vụ &amp; Phí</span>
+                                </div>
+                                <div class="flex flex-col items-center gap-2 bg-white px-2 z-10">
+                                    <div
+                                        class="w-8 h-8 rounded-full bg-slate-200 text-slate-500 flex items-center justify-center font-bold text-sm">
+                                        3</div>
+                                    <span class="text-xs font-medium text-slate-500">Cấu trúc</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="w-full grid grid-cols-1 md:grid-cols-2 gap-6 mb-4">
+                            <div class="space-y-4">
+                                <div>
+                                    <label class="block text-sm font-medium text-slate-700 mb-1">Tên nhà trọ <span
+                                            class="text-red-500">*</span></label>
+                                    <input
+                                        class="w-full rounded-lg border-slate-300 focus:border-primary-500 focus:ring-primary-500 shadow-sm placeholder-slate-400"
+                                        placeholder="Ví dụ: Nhà trọ Hướng Dương" type="text" />
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-slate-700 mb-1">Tên quản lý</label>
+                                    <input
+                                        class="w-full rounded-lg border-slate-300 bg-slate-50 text-slate-500 cursor-not-allowed shadow-sm"
+                                        readonly="" type="text" value="Nguyễn Văn A" />
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-slate-700 mb-1">Mô tả</label>
+                                    <textarea
+                                        class="w-full rounded-lg border-slate-300 focus:border-primary-500 focus:ring-primary-500 shadow-sm text-sm"
+                                        placeholder="Mô tả ngắn gọn về nhà trọ..." rows="3"></textarea>
+                                </div>
+                            </div>
+                            <div class="space-y-4">
+                                <div>
+                                    <label class="block text-sm font-medium text-slate-700 mb-1">Địa chỉ <span
+                                            class="text-red-500">*</span></label>
+                                    <input
+                                        class="w-full rounded-lg border-slate-300 focus:border-primary-500 focus:ring-primary-500 shadow-sm mb-2"
+                                        placeholder="Số nhà, tên đường" type="text" />
+                                    <div class="grid grid-cols-2 gap-2">
+                                        <select
+                                            class="rounded-lg border-slate-300 focus:border-primary-500 focus:ring-primary-500 shadow-sm text-sm">
+                                            <option>Chọn Tỉnh/Thành phố</option>
+                                            <option>TP. Hồ Chí Minh</option>
+                                            <option>Hà Nội</option>
+                                        </select>
+                                        <select
+                                            class="rounded-lg border-slate-300 focus:border-primary-500 focus:ring-primary-500 shadow-sm text-sm">
+                                            <option>Chọn Quận/Huyện</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="p-4 bg-orange-50 rounded-lg border border-orange-100">
+                                    <div class="flex items-start gap-3">
+                                        <span class="material-symbols-outlined text-orange-500 mt-0.5">lightbulb</span>
+                                        <div>
+                                            <h4 class="text-sm font-semibold text-orange-800">Mẹo</h4>
+                                            <p class="text-xs text-orange-700 mt-1">Địa chỉ chính xác giúp tính toán
+                                                khoảng cách bản đồ và tiện ích xung quanh cho người thuê tiềm năng.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="hidden w-full space-y-6 mb-4">
+                            <h4 class="text-lg font-semibold text-slate-800 border-b pb-2">Cấu hình dịch vụ</h4>
+                            <div class="grid grid-cols-12 gap-4 items-center p-4 border border-slate-200 rounded-lg">
+                                <div class="col-span-1 flex justify-center">
+                                    <span class="material-symbols-outlined text-yellow-500 text-3xl">bolt</span>
+                                </div>
+                                <div class="col-span-11 md:col-span-5">
+                                    <label class="block text-sm font-medium text-slate-700">Cách tính giá điện</label>
+                                    <p class="text-xs text-slate-500">Tính theo số kWh dựa trên chỉ số đồng hồ.</p>
+                                </div>
+                                <div class="col-span-12 md:col-span-6 flex items-center gap-2">
+                                    <input
+                                        class="flex-1 rounded-lg border-slate-300 focus:border-primary-500 focus:ring-primary-500 shadow-sm"
+                                        placeholder="3500" type="number" />
+                                    <span class="text-sm font-medium text-slate-600">VND / kWh</span>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-12 gap-4 items-start p-4 border border-slate-200 rounded-lg">
+                                <div class="col-span-1 flex justify-center pt-2">
+                                    <span class="material-symbols-outlined text-blue-500 text-3xl">water_drop</span>
+                                </div>
+                                <div class="col-span-11 md:col-span-5 pt-2">
+                                    <label class="block text-sm font-medium text-slate-700">Cách tính giá nước</label>
+                                    <p class="text-xs text-slate-500">Chọn cách tính tiền nước sử dụng.</p>
+                                </div>
+                                <div class="col-span-12 md:col-span-6 space-y-3">
+                                    <div class="flex items-center gap-3">
+                                        <input checked="" class="text-primary-600 focus:ring-primary-500"
+                                            id="water_meter" name="water_method" type="radio" />
+                                        <label class="text-sm text-slate-700" for="water_meter">Theo khối (m³)</label>
+                                    </div>
+                                    <div class="flex items-center gap-2 pl-6">
+                                        <input
+                                            class="w-full rounded-lg border-slate-300 focus:border-primary-500 focus:ring-primary-500 shadow-sm text-sm py-1.5"
+                                            placeholder="15000" type="number" />
+                                        <span class="text-sm text-slate-500 whitespace-nowrap">VND / m³</span>
+                                    </div>
+                                    <div class="flex items-center gap-3 mt-4">
+                                        <input class="text-primary-600 focus:ring-primary-500" id="water_head"
+                                            name="water_method" type="radio" />
+                                        <label class="text-sm text-slate-700" for="water_head">Theo người
+                                            (Khoán)</label>
+                                    </div>
+                                    <div class="flex items-center gap-2 pl-6">
+                                        <input
+                                            class="w-full bg-slate-50 rounded-lg border-slate-300 focus:border-primary-500 focus:ring-primary-500 shadow-sm text-sm py-1.5"
+                                            disabled="" placeholder="100000" type="number" />
+                                        <span class="text-sm text-slate-500 whitespace-nowrap">VND / người</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="p-4 border border-slate-200 rounded-lg bg-slate-50">
+                                <h5 class="text-sm font-semibold text-slate-700 mb-3">Phí dịch vụ hàng tháng khác</h5>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <div
+                                        class="flex items-center justify-between bg-white p-3 rounded border border-slate-200">
+                                        <div class="flex items-center gap-2">
+                                            <span class="material-symbols-outlined text-slate-400">wifi</span>
+                                            <span class="text-sm text-slate-700">Internet/WiFi</span>
+                                        </div>
+                                        <div class="flex items-center gap-1 w-32">
+                                            <input
+                                                class="w-full text-right text-sm border-none p-0 focus:ring-0 border-b border-slate-200"
+                                                placeholder="0" type="number" />
+                                            <span class="text-xs text-slate-400">đ</span>
+                                        </div>
+                                    </div>
+                                    <div
+                                        class="flex items-center justify-between bg-white p-3 rounded border border-slate-200">
+                                        <div class="flex items-center gap-2">
+                                            <span class="material-symbols-outlined text-slate-400">delete</span>
+                                            <span class="text-sm text-slate-700">Rác thải</span>
+                                        </div>
+                                        <div class="flex items-center gap-1 w-32">
+                                            <input
+                                                class="w-full text-right text-sm border-none p-0 focus:ring-0 border-b border-slate-200"
+                                                placeholder="0" type="number" />
+                                            <span class="text-xs text-slate-400">đ</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="hidden w-full space-y-6 mb-4">
+                            <h4 class="text-lg font-semibold text-slate-800 border-b pb-2">Cấu trúc tòa nhà</h4>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                                <div class="space-y-4">
+                                    <div>
+                                        <label class="block text-sm font-medium text-slate-700 mb-1">Số tầng</label>
+                                        <input
+                                            class="w-full rounded-lg border-slate-300 focus:border-primary-500 focus:ring-primary-500 shadow-sm"
+                                            min="1" type="number" value="3" />
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-slate-700 mb-1">Số phòng mỗi tầng
+                                            (Trung bình)</label>
+                                        <input
+                                            class="w-full rounded-lg border-slate-300 focus:border-primary-500 focus:ring-primary-500 shadow-sm"
+                                            min="1" type="number" value="4" />
+                                    </div>
+                                </div>
+                                <div class="bg-blue-50 p-4 rounded-lg border border-blue-100">
+                                    <h5 class="text-sm font-semibold text-blue-800 mb-2">Xem trước tự động tạo</h5>
+                                    <p class="text-xs text-blue-600 mb-3">Dựa trên thông tin của bạn, chúng tôi sẽ tạo
+                                        danh sách phòng sau đây. Bạn có thể chỉnh sửa từng phòng sau.</p>
+                                    <ul
+                                        class="text-xs text-slate-600 space-y-1 max-h-40 overflow-y-auto bg-white p-3 rounded border border-blue-100">
+                                        <li class="font-medium text-slate-800">Tầng trệt</li>
+                                        <li class="pl-4">Phòng 101, 102, 103, 104</li>
+                                        <li class="font-medium text-slate-800 mt-2">Tầng 2</li>
+                                        <li class="pl-4">Phòng 201, 202, 203, 204</li>
+                                        <li class="font-medium text-slate-800 mt-2">Tầng 3</li>
+                                        <li class="pl-4">Phòng 301, 302, 303, 304</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-slate-50 px-4 py-3 sm:flex sm:flex-row-reverse sm:px-6 border-t border-slate-200">
+                    <button
+                        class="inline-flex w-full justify-center rounded-lg bg-primary-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-primary-500 sm:ml-3 sm:w-auto transition-colors"
+                        type="button">Tiếp tục bước 2</button>
+                    <button
+                        class="mt-3 inline-flex w-full justify-center rounded-lg bg-white px-5 py-2.5 text-sm font-semibold text-slate-900 shadow-sm ring-1 ring-inset ring-slate-300 hover:bg-slate-50 sm:mt-0 sm:w-auto transition-colors"
+                        onclick="document.getElementById('createMotelModal').classList.add('hidden')" type="button">Hủy
+                        bỏ</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

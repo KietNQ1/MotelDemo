@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Rentify - Báo Cáo Doanh Thu Năm</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700;900&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#d46211",
+                        "primary-dark": "#a84b0b",
+                        "primary-light": "#fbdcb9",
+                        "secondary": "#9a6c4c",
+                        "background-light": "#efe7dd",
+                        "background-dark": "#221810",
+                        "surface": "#ffffff",
+                        "success": "#15803d",
+                        "error": "#b91c1c",
+                        "text-main": "#1b130d",
+                        "text-sub": "#5c4231",
+                    },
+                    fontFamily: {
+                        "display": ["Lexend", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "2xl": "2rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+    <style type="text/tailwindcss">
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        ::-webkit-scrollbar {
+            width: 12px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #d46211; 
+            border-radius: 6px;
+            border: 2px solid #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #a84b0b; 
+        }
+        body {
+            background-color: #efe7dd;
+        }
+        select {
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%23d46211' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m6 8 4 4 4-4'/%3e%3c/svg%3e");
+            background-position: right 0.75rem center;
+            background-repeat: no-repeat;
+            background-size: 1.5em 1.5em;
+            padding-right: 2.5rem;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+        }
+    </style>
+</head>
+
+<body class="bg-[#efe7dd] dark:bg-background-dark font-display min-h-screen flex flex-col text-text-main">
+    <header class="sticky top-0 z-50 w-full border-b border-[#f3ece7] bg-white/90 backdrop-blur-md px-4 py-3 md:px-10">
+        <div class="mx-auto flex max-w-7xl items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-[#d46211] text-white">
+                    <span class="material-symbols-outlined">apartment</span>
+                </div>
+                <h2 class="text-xl font-bold tracking-tight text-[#1b130d] text-[24px] md:text-[28px]">Rentify</h2>
+            </div>
+            <nav class="hidden items-center gap-8 md:flex">
+                <a class="text-[18px] font-medium text-[#1b130d] transition hover:text-[#d46211]"
+                    href="index.html">Trang Chủ</a>
+                <a class="text-[18px] font-medium text-[#1b130d] transition hover:text-[#d46211]"
+                    href="MyMotel.html">Trọ Của Tôi</a>
+                <a class="text-[18px] font-medium text-[#1b130d] transition hover:text-[#d46211]"
+                    href="RevenueMonth.html">Báo Cáo</a>
+                <a class="text-[18px] font-medium text-[#1b130d] transition hover:text-[#d46211]" href="Zalo1.html">Dịch
+                    Vụ</a>
+                <a class="text-[18px] font-medium text-[#1b130d] transition hover:text-[#d46211]" href="#">Hỗ Trợ</a>
+            </nav>
+            <div class="flex items-center gap-3">
+                <button class="p-2 text-[#6b594e] hover:text-[#1b130d] transition-colors relative">
+                    <span class="material-symbols-outlined text-[24px]">notifications</span>
+                    <span class="absolute top-2 right-2 w-2 h-2 bg-red-500 rounded-full border-2 border-white"></span>
+                </button>
+                <div class="flex items-center gap-3 pl-2 border-l border-gray-200">
+                    <div class="hidden md:block text-right">
+                        <p class="text-sm font-bold text-[#1b130d]">Nguyễn Văn A</p>
+                        <p class="text-[12px] text-[#6b594e]">Chủ nhà</p>
+                    </div>
+                    <div
+                        class="h-10 w-10 rounded-full bg-[#d46211]/10 flex items-center justify-center text-[#d46211] border border-[#d46211]/20">
+                        <span class="material-symbols-outlined">person</span>
+                    </div>
+                    <button class="md:hidden p-2 text-[#1b130d]">
+                        <span class="material-symbols-outlined">menu</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+    <main class="flex-grow w-full max-w-[1440px] mx-auto px-6 py-10">
+        <div class="mb-10">
+            <div class="flex items-center gap-2 mb-8">
+                <div class="inline-flex p-1.5 bg-white border-2 border-[#e7d9cf] rounded-2xl shadow-sm">
+                    <button
+                        class="px-8 py-3 text-lg font-bold text-text-sub hover:bg-orange-50 rounded-xl transition-colors"
+                        onclick="window.location.href='RevenueMonth.html'">Tháng</button>
+                    <button class="px-8 py-3 text-lg font-bold bg-primary text-white rounded-xl shadow-md">Năm</button>
+                </div>
+            </div>
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8">
+                <div>
+                    <h2 class="text-5xl font-black leading-tight tracking-tight mb-3 text-[#1b130d]">Báo cáo doanh thu
+                    </h2>
+                    <p class="text-text-sub text-xl font-medium max-w-3xl">Tổng hợp tình hình tài chính cả năm giúp bác
+                        quản lý dòng tiền tốt hơn.</p>
+                </div>
+                <div class="bg-white p-5 rounded-3xl shadow-sm border-2 border-[#e7d9cf] flex items-center gap-4">
+                    <div class="flex flex-col gap-1">
+                        <label class="text-xs font-black text-primary uppercase tracking-widest ml-1"
+                            for="year-select">CHỌN NĂM XEM</label>
+                        <select
+                            class="bg-[#efe7dd] border-0 rounded-2xl px-6 py-4 text-2xl font-black text-text-main focus:ring-4 ring-primary-light cursor-pointer min-w-[220px]"
+                            id="year-select">
+                            <option value="2022">Năm 2022</option>
+                            <option value="2023">Năm 2023</option>
+                            <option selected="" value="2024">Năm 2024</option>
+                            <option value="2025">Năm 2025</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-10">
+            <div
+                class="bg-white border-4 border-green-100 rounded-[2.5rem] p-8 shadow-sm flex flex-col justify-between relative overflow-hidden group">
+                <div
+                    class="absolute right-0 top-0 p-6 opacity-10 group-hover:scale-110 transition-transform text-success">
+                    <span class="material-symbols-outlined text-[120px]">payments</span>
+                </div>
+                <div class="z-10 relative">
+                    <p class="text-text-sub text-xl font-bold mb-2">Tổng doanh thu năm</p>
+                    <p class="text-success text-5xl font-black tracking-tight mb-6">156.400.000đ</p>
+                    <div
+                        class="inline-flex items-center gap-3 bg-green-50 px-5 py-3 rounded-2xl border border-green-200">
+                        <span class="material-symbols-outlined text-success text-2xl">trending_up</span>
+                        <span class="text-lg font-black text-success">Tăng 12% so với 2023</span>
+                    </div>
+                </div>
+            </div>
+            <div
+                class="bg-white border-4 border-red-100 rounded-[2.5rem] p-8 shadow-sm flex flex-col justify-between relative overflow-hidden group">
+                <div
+                    class="absolute right-0 top-0 p-6 opacity-10 group-hover:scale-110 transition-transform text-error">
+                    <span class="material-symbols-outlined text-[120px]">account_balance_wallet</span>
+                </div>
+                <div class="z-10 relative">
+                    <p class="text-text-sub text-xl font-bold mb-2">Tổng nợ còn lại</p>
+                    <p class="text-error text-5xl font-black tracking-tight mb-6">5.200.000đ</p>
+                    <div class="inline-flex items-center gap-3 bg-red-50 px-5 py-3 rounded-2xl border border-red-200">
+                        <span class="material-symbols-outlined text-error text-2xl">event_busy</span>
+                        <span class="text-lg font-black text-error">3 phòng chưa tất toán</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="bg-white border-2 border-[#e7d9cf] rounded-[3rem] p-10 shadow-sm">
+            <div class="flex flex-col md:flex-row md:items-center justify-between mb-12 gap-6">
+                <div>
+                    <h3 class="text-2xl font-black text-text-main">Biểu đồ doanh thu 12 tháng</h3>
+                    <div
+                        class="inline-flex items-center gap-3 mt-4 bg-blue-50 px-5 py-3 rounded-2xl border border-blue-200 text-blue-900">
+                        <span class="material-symbols-outlined text-2xl">thumb_up</span>
+                        <p class="text-lg font-bold italic">So với năm ngoái, năm nay bác thu tốt hơn!</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-6">
+                    <div class="flex items-center gap-3">
+                        <div class="w-4 h-4 rounded-full bg-primary"></div>
+                        <span class="text-lg font-bold text-text-sub">Doanh thu thực tế</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <div class="w-4 h-4 rounded-full bg-gray-200 border-2 border-dashed border-gray-400"></div>
+                        <span class="text-lg font-bold text-gray-400">Dự kiến</span>
+                    </div>
+                </div>
+            </div>
+            <div class="relative h-[450px] mt-12 flex items-end justify-between gap-3 px-6 border-b-4 border-gray-100">
+                <div class="absolute inset-0 flex flex-col justify-between pointer-events-none pb-4">
+                    <div class="border-t-2 border-gray-50 w-full h-0"></div>
+                    <div class="border-t-2 border-gray-50 w-full h-0"></div>
+                    <div class="border-t-2 border-gray-50 w-full h-0"></div>
+                    <div class="border-t-2 border-gray-50 w-full h-0"></div>
+                </div>
+                <div class="relative flex-1 flex flex-col items-center group cursor-pointer h-full justify-end">
+                    <div
+                        class="w-full max-w-[50px] bg-primary/20 rounded-t-xl h-[40%] group-hover:bg-primary/30 transition-all relative">
+                        <div class="absolute bottom-0 w-full bg-primary/60 rounded-t-xl" style="height: 70%"></div>
+                    </div>
+                    <span class="absolute -bottom-10 text-lg font-bold text-text-sub">T1</span>
+                </div>
+                <div class="relative flex-1 flex flex-col items-center group cursor-pointer h-full justify-end">
+                    <div
+                        class="w-full max-w-[50px] bg-primary/20 rounded-t-xl h-[45%] group-hover:bg-primary/30 transition-all relative">
+                        <div class="absolute bottom-0 w-full bg-primary/60 rounded-t-xl" style="height: 85%"></div>
+                    </div>
+                    <span class="absolute -bottom-10 text-lg font-bold text-text-sub">T2</span>
+                </div>
+                <div class="relative flex-1 flex flex-col items-center group cursor-pointer h-full justify-end">
+                    <div
+                        class="w-full max-w-[50px] bg-primary/20 rounded-t-xl h-[60%] group-hover:bg-primary/30 transition-all relative">
+                        <div class="absolute bottom-0 w-full bg-primary/60 rounded-t-xl" style="height: 90%"></div>
+                    </div>
+                    <span class="absolute -bottom-10 text-lg font-bold text-text-sub">T3</span>
+                </div>
+                <div class="relative flex-1 flex flex-col items-center group cursor-pointer h-full justify-end">
+                    <div
+                        class="w-full max-w-[50px] bg-primary/20 rounded-t-xl h-[55%] group-hover:bg-primary/30 transition-all relative">
+                        <div class="absolute bottom-0 w-full bg-primary/60 rounded-t-xl" style="height: 80%"></div>
+                    </div>
+                    <span class="absolute -bottom-10 text-lg font-bold text-text-sub">T4</span>
+                </div>
+                <div class="relative flex-1 flex flex-col items-center group cursor-pointer h-full justify-end">
+                    <div
+                        class="w-full max-w-[50px] bg-primary/20 rounded-t-xl h-[70%] group-hover:bg-primary/30 transition-all relative">
+                        <div class="absolute bottom-0 w-full bg-primary/60 rounded-t-xl" style="height: 95%"></div>
+                    </div>
+                    <span class="absolute -bottom-10 text-lg font-bold text-text-sub">T5</span>
+                </div>
+                <div class="relative flex-1 flex flex-col items-center group cursor-pointer h-full justify-end">
+                    <div
+                        class="w-full max-w-[50px] bg-primary/20 rounded-t-xl h-[65%] group-hover:bg-primary/30 transition-all relative">
+                        <div class="absolute bottom-0 w-full bg-primary/60 rounded-t-xl" style="height: 88%"></div>
+                    </div>
+                    <span class="absolute -bottom-10 text-lg font-bold text-text-sub">T6</span>
+                </div>
+                <div class="relative flex-1 flex flex-col items-center group cursor-pointer h-full justify-end">
+                    <div
+                        class="w-full max-w-[50px] bg-primary/20 rounded-t-xl h-[80%] group-hover:bg-primary/30 transition-all relative">
+                        <div class="absolute bottom-0 w-full bg-primary/80 rounded-t-xl" style="height: 92%"></div>
+                    </div>
+                    <span class="absolute -bottom-10 text-lg font-bold text-text-sub">T7</span>
+                </div>
+                <div class="relative flex-1 flex flex-col items-center group cursor-pointer h-full justify-end">
+                    <div class="w-full max-w-[50px] bg-primary rounded-t-xl h-[90%] shadow-xl transition-all relative">
+                        <div
+                            class="absolute -top-14 left-1/2 -translate-x-1/2 bg-text-main text-white px-4 py-2 rounded-xl text-lg font-black whitespace-nowrap shadow-lg">
+                            14.2 Tr</div>
+                    </div>
+                    <span class="absolute -bottom-10 text-primary font-black text-xl">T8</span>
+                </div>
+                <div class="relative flex-1 flex flex-col items-center group cursor-pointer h-full justify-end">
+                    <div
+                        class="w-full max-w-[50px] bg-gray-50 rounded-t-xl h-[75%] border-2 border-dashed border-gray-300">
+                    </div>
+                    <span class="absolute -bottom-10 text-lg font-bold text-gray-400">T9</span>
+                </div>
+                <div class="relative flex-1 flex flex-col items-center group cursor-pointer h-full justify-end">
+                    <div
+                        class="w-full max-w-[50px] bg-gray-50 rounded-t-xl h-[75%] border-2 border-dashed border-gray-300">
+                    </div>
+                    <span class="absolute -bottom-10 text-lg font-bold text-gray-400">T10</span>
+                </div>
+                <div class="relative flex-1 flex flex-col items-center group cursor-pointer h-full justify-end">
+                    <div
+                        class="w-full max-w-[50px] bg-gray-50 rounded-t-xl h-[75%] border-2 border-dashed border-gray-300">
+                    </div>
+                    <span class="absolute -bottom-10 text-lg font-bold text-gray-400">T11</span>
+                </div>
+                <div class="relative flex-1 flex flex-col items-center group cursor-pointer h-full justify-end">
+                    <div
+                        class="w-full max-w-[50px] bg-gray-50 rounded-t-xl h-[75%] border-2 border-dashed border-gray-300">
+                    </div>
+                    <span class="absolute -bottom-10 text-lg font-bold text-gray-400">T12</span>
+                </div>
+            </div>
+            <div class="mt-20 grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div
+                    class="bg-gray-50 p-6 rounded-[2rem] border-2 border-gray-100 flex flex-col items-center text-center">
+                    <p class="text-sm text-text-sub font-black uppercase tracking-widest mb-2">Tháng cao nhất</p>
+                    <p class="text-3xl font-black text-primary">Tháng 8</p>
+                    <p class="text-lg font-bold text-text-sub">14.200.000đ</p>
+                </div>
+                <div
+                    class="bg-gray-50 p-6 rounded-[2rem] border-2 border-gray-100 flex flex-col items-center text-center">
+                    <p class="text-sm text-text-sub font-black uppercase tracking-widest mb-2">Trung bình tháng</p>
+                    <p class="text-3xl font-black text-text-main">13.033.000đ</p>
+                    <p class="text-lg font-bold text-text-sub">Đã tính 8 tháng đầu</p>
+                </div>
+                <div
+                    class="bg-gray-50 p-6 rounded-[2rem] border-2 border-gray-100 flex flex-col items-center text-center">
+                    <p class="text-sm text-text-sub font-black uppercase tracking-widest mb-2">Dự kiến cả năm</p>
+                    <p class="text-3xl font-black text-success">187.600.000đ</p>
+                    <p class="text-lg font-bold text-text-sub">Tăng 5% kế hoạch</p>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer class="bg-white py-10 mt-auto border-t-2 border-[#e7d9cf]">
+        <div class="max-w-[1440px] mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-8">
+            <div class="flex flex-col items-center md:items-start gap-2">
+                <div class="flex items-center gap-2 text-primary">
+                    <span class="material-symbols-outlined font-bold">home_work</span>
+                    <span class="text-xl font-black">Rentify</span>
+                </div>
+                <p class="text-text-sub text-base font-medium">© 2024 Rentify - Giúp bác quản lý trọ dễ dàng và thảnh
+                    thơi.</p>
+            </div>
+            <div class="flex gap-10">
+                <a class="text-primary text-lg font-black hover:underline flex items-center gap-2" href="#">
+                    <span class="material-symbols-outlined text-2xl">help</span> Hướng dẫn
+                </a>
+                <a class="text-primary text-lg font-black hover:underline flex items-center gap-2" href="#">
+                    <span class="material-symbols-outlined text-2xl">support_agent</span> Hỗ trợ: 1900 1234
+                </a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+
+</html>

@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Rentify - Báo Cáo Với Nút Xem Chi Tiết</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700;900&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#d46211",
+                        "primary-dark": "#a84b0b",
+                        "primary-light": "#fbdcb9",
+                        "secondary": "#9a6c4c",
+                        "background-light": "#efe7dd",
+                        "background-dark": "#221810",
+                        "surface": "#ffffff",
+                        "success": "#15803d",
+                        "error": "#b91c1c",
+                        "text-main": "#1b130d",
+                        "text-sub": "#5c4231",
+                    },
+                    fontFamily: {
+                        "display": ["Lexend", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "2xl": "2rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+    <style type="text/tailwindcss">
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        ::-webkit-scrollbar {
+            width: 14px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #d46211;
+            border-radius: 7px;
+            border: 3px solid #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #a84b0b;
+        }
+        body {
+            background-color: #efe7dd;
+        }
+        select {
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%23d46211'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 1rem center;
+            background-size: 1.2em;
+        }
+    </style>
+</head>
+
+<body class="bg-[#efe7dd] dark:bg-background-dark font-display min-h-screen flex flex-col text-text-main">
+    <header class="sticky top-0 z-50 w-full border-b border-[#f3ece7] bg-white/90 backdrop-blur-md px-4 py-3 md:px-10">
+        <div class="mx-auto flex max-w-7xl items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-[#d46211] text-white">
+                    <span class="material-symbols-outlined">apartment</span>
+                </div>
+                <h2 class="text-xl font-bold tracking-tight text-[#1b130d] text-[24px] md:text-[28px]">Rentify</h2>
+            </div>
+            <nav class="hidden items-center gap-8 md:flex">
+                <a class="text-[18px] font-medium text-[#1b130d] transition hover:text-[#d46211]"
+                    href="index.html">Trang Chủ</a>
+                <a class="text-[18px] font-medium text-[#1b130d] transition hover:text-[#d46211]"
+                    href="MyMotel.html">Trọ Của Tôi</a>
+                <a class="text-[18px] font-medium text-[#1b130d] transition hover:text-[#d46211]"
+                    href="RevenueMonth.html">Báo Cáo</a>
+                <a class="text-[18px] font-medium text-[#1b130d] transition hover:text-[#d46211]" href="Zalo1.html">Dịch
+                    Vụ</a>
+                <a class="text-[18px] font-medium text-[#1b130d] transition hover:text-[#d46211]" href="#">Hỗ Trợ</a>
+            </nav>
+            <div class="flex items-center gap-3">
+                <button class="p-2 text-[#6b594e] hover:text-[#1b130d] transition-colors relative">
+                    <span class="material-symbols-outlined text-[24px]">notifications</span>
+                    <span class="absolute top-2 right-2 w-2 h-2 bg-red-500 rounded-full border-2 border-white"></span>
+                </button>
+                <div class="flex items-center gap-3 pl-2 border-l border-gray-200">
+                    <div class="hidden md:block text-right">
+                        <p class="text-sm font-bold text-[#1b130d]">Nguyễn Văn A</p>
+                        <p class="text-[12px] text-[#6b594e]">Chủ nhà</p>
+                    </div>
+                    <div
+                        class="h-10 w-10 rounded-full bg-[#d46211]/10 flex items-center justify-center text-[#d46211] border border-[#d46211]/20">
+                        <span class="material-symbols-outlined">person</span>
+                    </div>
+                    <button class="md:hidden p-2 text-[#1b130d]">
+                        <span class="material-symbols-outlined">menu</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+    <main class="flex-grow w-full max-w-[1440px] mx-auto px-6 py-6">
+        <div class="mb-6 flex flex-col md:flex-row md:items-end justify-between gap-6">
+            <div class="flex flex-col gap-4">
+                <div>
+                    <h1 class="text-3xl font-black leading-tight tracking-tight mb-1 text-[#1b130d]">Báo cáo doanh thu
+                    </h1>
+                    <p class="text-text-sub text-lg font-normal max-w-3xl leading-relaxed">Xem chi tiết thu nhập của bác
+                        theo tháng</p>
+                </div>
+                <div class="flex p-1.5 bg-[#e7d9cf]/60 rounded-xl w-fit shadow-inner">
+                    <button
+                        class="px-10 py-2 rounded-lg text-base font-bold transition-all bg-white text-primary shadow-md">Tháng</button>
+                    <button
+                        class="px-10 py-2 rounded-lg text-base font-bold transition-all text-text-sub hover:text-primary"
+                        onclick="window.location.href='RevenueYear.html'">Năm</button>
+                </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-3 bg-white p-4 rounded-xl shadow-sm border border-[#e7d9cf]">
+                <div class="flex flex-col gap-1">
+                    <label class="text-xs font-bold text-text-sub px-1 uppercase tracking-wider">Chọn tháng</label>
+                    <select
+                        class="bg-gray-50 border border-[#e7d9cf] text-text-main text-base font-bold rounded-lg focus:ring-primary focus:border-primary block w-40 p-2.5 pr-10">
+                        <option>Tháng 1</option>
+                        <option>Tháng 2</option>
+                        <option>Tháng 3</option>
+                        <option>Tháng 4</option>
+                        <option>Tháng 5</option>
+                        <option>Tháng 6</option>
+                        <option selected="">Tháng 7</option>
+                        <option>Tháng 8</option>
+                        <option>Tháng 9</option>
+                        <option>Tháng 10</option>
+                        <option>Tháng 11</option>
+                        <option>Tháng 12</option>
+                    </select>
+                </div>
+                <div class="flex flex-col gap-1">
+                    <label class="text-xs font-bold text-text-sub px-1 uppercase tracking-wider">Chọn năm</label>
+                    <select
+                        class="bg-gray-50 border border-[#e7d9cf] text-text-main text-base font-bold rounded-lg focus:ring-primary focus:border-primary block w-32 p-2.5 pr-10">
+                        <option>2023</option>
+                        <option selected="">2024</option>
+                        <option>2025</option>
+                    </select>
+                </div>
+                <button
+                    class="mt-5 bg-primary text-white font-bold py-2.5 px-6 rounded-lg hover:bg-primary-dark transition-all shadow-sm flex items-center gap-2 h-[50px]">
+                    <span class="material-symbols-outlined text-xl">search</span>
+                    <span class="text-base">Xem báo cáo</span>
+                </button>
+            </div>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div class="lg:col-span-7 flex flex-col gap-6">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div
+                        class="bg-white border-2 border-green-100 rounded-xl p-5 shadow-sm flex items-center justify-between relative overflow-hidden">
+                        <div class="z-10">
+                            <p class="text-text-sub text-base font-semibold mb-1">Tổng tiền đã thu</p>
+                            <p class="text-success text-3xl font-black tracking-tight">12.500.000đ</p>
+                            <div class="mt-2 flex items-center gap-2">
+                                <span class="material-symbols-outlined text-success text-lg">check_circle</span>
+                                <span class="text-sm font-medium text-success">7/8 Phòng đã đóng</span>
+                            </div>
+                        </div>
+                        <div class="p-2.5 bg-green-50 rounded-full">
+                            <span class="material-symbols-outlined text-3xl text-success">paid</span>
+                        </div>
+                    </div>
+                    <div
+                        class="bg-white border-2 border-red-100 rounded-xl p-5 shadow-sm flex items-center justify-between relative overflow-hidden">
+                        <div class="z-10">
+                            <p class="text-text-sub text-base font-semibold mb-1">Tiền còn nợ</p>
+                            <p class="text-error text-3xl font-black tracking-tight">2.500.000đ</p>
+                            <div class="mt-2 flex items-center gap-2">
+                                <span class="material-symbols-outlined text-error text-lg">warning</span>
+                                <span class="text-sm font-medium text-error">1 Phòng chưa đóng</span>
+                            </div>
+                        </div>
+                        <div class="p-2.5 bg-red-50 rounded-full">
+                            <span class="material-symbols-outlined text-3xl text-error">money_off</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white border border-[#e7d9cf] rounded-xl p-6 shadow-sm">
+                    <div class="flex flex-col gap-4 mb-8">
+                        <div class="flex items-center justify-between">
+                            <h3 class="text-xl font-bold text-text-main">Doanh thu theo từng tuần</h3>
+                            <div class="flex items-center gap-2 px-3 py-1.5 bg-[#efe7dd] rounded-lg">
+                                <span class="material-symbols-outlined text-primary text-lg">calendar_month</span>
+                                <span class="text-sm font-bold text-text-sub">T7 / 2024</span>
+                            </div>
+                        </div>
+                        <div class="bg-green-50 border border-green-200 rounded-lg p-4 flex items-center gap-3">
+                            <div
+                                class="bg-success text-white p-2 rounded-full flex-shrink-0 flex items-center justify-center">
+                                <span class="material-symbols-outlined text-xl">trending_up</span>
+                            </div>
+                            <p class="text-base text-green-900 font-bold">Tháng này bác thu được nhiều hơn tháng trước
+                                2.000.000đ</p>
+                        </div>
+                    </div>
+                    <div class="flex items-end justify-between h-64 gap-6 px-4 pb-2 border-b border-[#e7d9cf] mt-12">
+                        <div class="flex flex-col items-center gap-2 w-full group cursor-pointer">
+                            <div
+                                class="relative w-full bg-background-light rounded-t-lg h-32 group-hover:bg-primary/10 transition-all">
+                                <div class="absolute bottom-0 w-full bg-[#9a6c4c] rounded-t-lg transition-all"
+                                    style="height: 50%"></div>
+                                <div
+                                    class="absolute -top-8 left-1/2 -translate-x-1/2 bg-text-main text-white px-2 py-0.5 rounded text-xs font-bold opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap z-10">
+                                    7.5 Tr</div>
+                            </div>
+                            <span class="text-text-main font-bold text-base">Tuần 1</span>
+                        </div>
+                        <div class="flex flex-col items-center gap-2 w-full group cursor-pointer">
+                            <div
+                                class="relative w-full bg-background-light rounded-t-lg h-44 group-hover:bg-primary/10 transition-all">
+                                <div class="absolute bottom-0 w-full bg-[#9a6c4c] rounded-t-lg transition-all"
+                                    style="height: 65%"></div>
+                                <div
+                                    class="absolute -top-8 left-1/2 -translate-x-1/2 bg-text-main text-white px-2 py-0.5 rounded text-xs font-bold opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap z-10">
+                                    9.75 Tr</div>
+                            </div>
+                            <span class="text-text-main font-bold text-base">Tuần 2</span>
+                        </div>
+                        <div class="flex flex-col items-center gap-2 w-full group cursor-pointer">
+                            <div
+                                class="relative w-full bg-primary/5 rounded-t-lg h-36 transition-all border-x-2 border-t-2 border-primary/20">
+                                <div class="absolute bottom-0 w-full bg-primary rounded-t-lg transition-all shadow-md"
+                                    style="height: 100%"></div>
+                                <div
+                                    class="absolute -top-10 left-1/2 -translate-x-1/2 bg-text-main text-white px-2.5 py-1 rounded-lg text-sm font-bold opacity-100 transition-opacity whitespace-nowrap shadow-lg z-10">
+                                    15 Tr</div>
+                                <div
+                                    class="absolute -top-16 left-1/2 -translate-x-1/2 bg-primary text-white px-2 py-0.5 rounded text-[10px] font-bold whitespace-nowrap uppercase">
+                                    Hôm nay</div>
+                            </div>
+                            <span class="text-primary font-black text-lg">Tuần 3</span>
+                        </div>
+                        <div class="flex flex-col items-center gap-2 w-full group cursor-pointer">
+                            <div
+                                class="relative w-full bg-background-light rounded-t-lg h-52 group-hover:bg-primary/10 transition-all">
+                                <div class="absolute bottom-0 w-full bg-[#9a6c4c] rounded-t-lg transition-all"
+                                    style="height: 40%"></div>
+                                <div
+                                    class="absolute -top-8 left-1/2 -translate-x-1/2 bg-text-main text-white px-2 py-0.5 rounded text-xs font-bold opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap z-10">
+                                    6 Tr</div>
+                            </div>
+                            <span class="text-text-main font-bold text-base">Tuần 4</span>
+                        </div>
+                    </div>
+                    <p class="text-center text-sm text-text-sub mt-6 font-medium italic">Biểu đồ thể hiện doanh thu 4
+                        tuần của tháng đã chọn</p>
+                </div>
+            </div>
+            <div class="lg:col-span-5 flex flex-col h-full">
+                <div
+                    class="bg-white border border-[#e7d9cf] rounded-xl shadow-sm flex flex-col h-[650px] overflow-hidden">
+                    <div class="p-5 border-b border-[#e7d9cf] bg-white">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-lg font-bold text-text-main">Quản lý thu tiền T7/2024</h3>
+                            <span class="text-xs font-bold text-primary px-2 py-1 bg-primary/10 rounded">TỔNG 8
+                                PHÒNG</span>
+                        </div>
+                        <div
+                            class="flex items-center justify-between bg-surface border border-gray-100 rounded-lg p-3 mb-4 shadow-sm">
+                            <div class="flex flex-col">
+                                <span class="text-base font-bold text-text-main leading-tight">Tự động nhắc nợ</span>
+                                <span class="text-xs text-text-sub">Gửi tin nhắn khi đến hạn đóng tiền</span>
+                            </div>
+                            <div class="flex flex-col items-center gap-1">
+                                <label class="relative inline-flex items-center cursor-pointer">
+                                    <input checked="" class="sr-only peer" type="checkbox" />
+                                    <div
+                                        class="w-12 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-success">
+                                    </div>
+                                </label>
+                                <span class="text-[9px] font-bold text-success uppercase">Đang bật</span>
+                            </div>
+                        </div>
+                        <button
+                            class="w-full flex items-center justify-center gap-2 bg-white border-2 border-primary text-primary font-bold py-2.5 px-4 rounded-lg hover:bg-primary/5 transition-colors text-base shadow-sm">
+                            <span class="material-symbols-outlined text-xl">checklist</span>
+                            Chọn tất cả phòng chưa đóng
+                        </button>
+                    </div>
+                    <div class="flex-grow overflow-y-auto p-4 space-y-4 bg-gray-50/50">
+                        <div
+                            class="bg-white p-4 rounded-lg border-2 border-primary shadow-sm flex flex-col gap-3 relative overflow-hidden">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center gap-2">
+                                    <div
+                                        class="w-10 h-10 rounded-full bg-red-100 flex items-center justify-center text-error">
+                                        <span class="material-symbols-outlined text-xl">priority_high</span>
+                                    </div>
+                                    <div>
+                                        <h4 class="text-lg font-bold text-text-main">Phòng 201</h4>
+                                        <span
+                                            class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-bold bg-red-100 text-red-800">Còn
+                                            nợ T7</span>
+                                    </div>
+                                </div>
+                                <div class="text-right">
+                                    <p class="text-lg font-black text-error">2.500.000đ</p>
+                                    <p class="text-xs text-text-sub">Trễ 15 ngày</p>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-2 gap-2 mt-1">
+                                <button
+                                    class="py-2.5 bg-[#24d366] text-white font-bold rounded-lg text-sm flex items-center justify-center gap-2 hover:opacity-90 transition-colors">
+                                    <span class="material-symbols-outlined text-lg">chat</span> Nhắn Zalo
+                                </button>
+                                <button
+                                    class="py-2.5 bg-white border border-primary text-primary font-bold rounded-lg text-sm flex items-center justify-center gap-2 hover:bg-primary/5 transition-colors">
+                                    <span class="material-symbols-outlined text-lg">description</span> Xem chi tiết
+                                </button>
+                            </div>
+                        </div>
+                        <div
+                            class="bg-white p-4 rounded-lg border border-gray-200 shadow-sm flex items-center justify-between opacity-80">
+                            <div class="flex items-center gap-2">
+                                <div
+                                    class="w-10 h-10 rounded-full bg-green-100 flex items-center justify-center text-success">
+                                    <span class="material-symbols-outlined text-xl">check</span>
+                                </div>
+                                <div>
+                                    <h4 class="text-lg font-bold text-text-main">Phòng 101</h4>
+                                    <span class="text-xs font-bold text-success">Đã thanh toán xong</span>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <p class="text-lg font-black text-text-main">3.500.000đ</p>
+                                <p class="text-xs text-text-sub">Tiền mặt - 05/07</p>
+                            </div>
+                        </div>
+                        <div
+                            class="bg-white p-4 rounded-lg border border-gray-200 shadow-sm flex items-center justify-between opacity-80">
+                            <div class="flex items-center gap-2">
+                                <div
+                                    class="w-10 h-10 rounded-full bg-green-100 flex items-center justify-center text-success">
+                                    <span class="material-symbols-outlined text-xl">check</span>
+                                </div>
+                                <div>
+                                    <h4 class="text-lg font-bold text-text-main">Phòng 102</h4>
+                                    <span class="text-xs font-bold text-success">Đã thanh toán xong</span>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <p class="text-lg font-black text-text-main">4.200.000đ</p>
+                                <p class="text-xs text-text-sub">Chuyển khoản - 03/07</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-5 border-t border-[#e7d9cf] bg-white">
+                        <button
+                            class="w-full bg-[#1b130d] hover:bg-black text-white text-lg font-bold py-4 px-6 rounded-xl shadow-md transform transition-transform hover:scale-[1.01] flex items-center justify-center gap-3">
+                            <span class="material-symbols-outlined text-2xl">send</span>
+                            Gửi nhắc nhở tất cả nợ
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer class="bg-white py-8 mt-auto border-t border-[#e7d9cf]">
+        <div class="max-w-[1440px] mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-6">
+            <p class="text-text-sub text-base font-medium">© 2024 Rentify - Giúp các bác quản lý trọ dễ dàng và an tâm
+                hơn.</p>
+            <div class="flex gap-8">
+                <a class="text-primary text-base font-bold hover:underline flex items-center gap-2" href="#">
+                    <span class="material-symbols-outlined text-xl">help</span> Hướng dẫn sử dụng
+                </a>
+                <a class="text-primary text-base font-bold hover:underline flex items-center gap-2" href="#">
+                    <span class="material-symbols-outlined text-xl">support_agent</span> Gọi hỗ trợ: 1900 1234
+                </a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+
+</html>
